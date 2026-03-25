@@ -18,6 +18,8 @@ const buyerRoutes = require('./routes/buyer');
 const orderRoutes = require('./routes/orders');
 const requestRoutes = require('./routes/requests');
 const chatRoutes = require('./routes/chats');
+const analyticsRoutes = require('./routes/analytics');
+const notificationRoutes = require('./routes/notifications');
 
 const app = express();
 const PORT = process.env.PORT || 5002;
@@ -67,12 +69,12 @@ app.use('/api/seller', sellerRoutes);
 app.use('/api/buyer', buyerRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/requests', requestRoutes);
-app.use('/api/chats', chatRoutes);
 app.use('/api/listings', listingRoutes);
-app.use('/api/transactions', transactionRoutes);
+app.use('/api/chats', chatRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/analytics', analyticsRoutes);
 app.use('/api/favorites', require('./routes/favorites'));
 app.use('/api/purchases', require('./routes/purchases'));
-app.use('/api/notifications', require('./routes/notifications'));
 app.use('/api/admin', adminRoutes);
 
 // Health check endpoint
@@ -106,7 +108,9 @@ const io = new Server(server, {
       ? ['https://yourdomain.com'] 
       : ['http://localhost:3000', 'http://localhost:3001', 'http://localhost:3002', 'http://localhost:5173', 'http://127.0.0.1:3000', 'http://127.0.0.1:5173'],
     methods: ['GET', 'POST']
-  }
+  },
+  transports: ['websocket', 'polling'],
+  allowEIO3: true
 });
 
 // Make io globally available

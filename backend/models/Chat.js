@@ -36,6 +36,14 @@ const chatSchema = new Schema({
     required: true,
     unique: true  // Ensure one chat per request
   },
+  negotiatedPrice: {
+    type: Number,
+    default: null
+  },
+  isNegotiated: {
+    type: Boolean,
+    default: false
+  },
   messages: [messageSchema],
   status: {
     type: String,

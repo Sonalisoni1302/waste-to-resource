@@ -49,6 +49,18 @@ const requestSchema = new mongoose.Schema({
     min: 0
   },
   
+  // Negotiated price (seller's custom price for this buyer)
+  negotiatedPrice: {
+    type: Number,
+    min: 0
+  },
+  
+  // Whether price has been negotiated
+  isNegotiated: {
+    type: Boolean,
+    default: false
+  },
+  
   // Timestamps
   createdAt: {
     type: Date,

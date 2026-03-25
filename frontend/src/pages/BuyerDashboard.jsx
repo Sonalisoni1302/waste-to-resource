@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import Navbar from '../components/Navbar';
 import ChatComponent from '../components/ChatComponent';
+import ChatCard from '../components/ChatCard';
 import {
   ShoppingCart,
   TrendingUp,
@@ -416,7 +417,7 @@ const BuyerDashboard = () => {
                     <div className="ml-4">
                       <p className="text-sm font-medium text-gray-600">Total Spent</p>
                       <p className="text-2xl font-bold text-gray-900">
-                        ${dashboardData?.dashboard?.stats?.totalSpent || 0}
+                        ₹{dashboardData?.dashboard?.stats?.totalSpent || 0}
                       </p>
                     </div>
                   </div>
@@ -512,7 +513,21 @@ const BuyerDashboard = () => {
                                   <p className="text-sm text-gray-600">{request.listing?.description}</p>
                                   <div className="flex items-center space-x-4 mt-2">
                                     <span className="text-sm font-medium text-gray-900">Type: {request.listing?.wasteType}</span>
-                                    <span className="text-sm font-medium text-green-600">Price: ${request.offerPrice}</span>
+                                    <div className="flex items-center space-x-2">
+                                      {request.negotiatedPrice ? (
+                                        <>
+                                          <span className="text-sm font-medium text-green-600">
+                                            Price: <span className="line-through text-gray-400">${request.listing?.price}</span> 
+                                            <span className="text-green-600 font-semibold">${request.negotiatedPrice}</span>
+                                          </span>
+                                          <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">
+                                            Negotiated
+                                          </span>
+                                        </>
+                                      ) : (
+                                        <span className="text-sm font-medium text-green-600">Price: ${request.listing?.price}</span>
+                                      )}
+                                    </div>
                                   </div>
                                 </div>
                               </div>
@@ -520,8 +535,8 @@ const BuyerDashboard = () => {
                               {/* Seller Response */}
                               {request.responseMessage && (
                                 <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-                                  <p className="text-sm font-medium text-green-900 mb-1">Seller Response:</p>
-                                  <p className="text-sm text-green-700">{request.responseMessage}</p>
+                                  <span className="text-sm text-gray-900">Price</span>
+                                  <p className="text-sm text-gray-900">₹{request.offerPrice || request.listing?.price}</p>
                                 </div>
                               )}
                             </div>
@@ -570,8 +585,8 @@ const BuyerDashboard = () => {
                                 </span>
                               </div>
                               <div>
-                                <p className="text-sm text-gray-500">Offer Price</p>
-                                <p className="font-medium">${request.offerPrice}</p>
+                                <span className="text-sm font-medium text-gray-700">Price</span>
+                                <p className="text-sm text-gray-900">₹{request.offerPrice}</p>
                               </div>
                               <div>
                                 <p className="text-sm text-gray-500">Seller</p>
@@ -837,50 +852,11 @@ const BuyerDashboard = () => {
                     </div>
                   ) : (
                     chats.map((chat) => (
-                      <div key={chat._id} className="p-6 hover:bg-gray-50 transition-colors cursor-pointer" onClick={() => setSelectedChat(chat)}>
-                        <div className="flex items-start justify-between">
-                          {/* Left Side - Last Message */}
-                          <div className="flex-1">
-                            <h3 className="text-lg font-semibold text-gray-900">{chat.listing?.title}</h3>
-                            <p className="text-sm text-gray-600 mt-1">Seller: {chat.participants.find(p => p._id === chat.listing?.seller)?.name}</p>
-                            <div className="bg-gray-100 rounded-lg p-4 mt-3 border-l-4 border-blue-400">
-                              <div className="flex items-start space-x-2">
-                                <div className="w-6 h-6 rounded-full bg-gray-300 flex items-center justify-center flex-shrink-0">
-                                  <MessageCircle className="w-3 h-3 text-gray-600" />
-                                </div>
-                                <p className="text-sm text-gray-800 flex-1">{chat.lastMessage}</p>
-                              </div>
-                            </div>
-                          </div>
-                          
-                          {/* Right Side - Sender Info + Product Image */}
-                          <div className="flex flex-col items-end space-y-3">
-                            <div className="text-right">
-                              <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
-                                chat.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
-                              }`}>
-                                {chat.status}
-                              </span>
-                              <p className="text-xs text-gray-500 mt-1">
-                                {new Date(chat.lastMessageAt).toLocaleDateString()}
-                              </p>
-                            </div>
-                            
-                            {/* Product Image */}
-                            {chat.listing?.imageUrl ? (
-                              <img
-                                src={chat.listing.imageUrl}
-                                alt={chat.listing.title}
-                                className="w-16 h-16 object-cover rounded-lg border border-gray-200"
-                              />
-                            ) : (
-                              <div className="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center">
-                                <Package className="w-6 h-6 text-gray-400" />
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </div>
+                      <ChatCard 
+                        key={chat._id} 
+                        chat={chat} 
+                        onChatSelect={setSelectedChat}
+                      />
                     ))
                   )}
                 </div>

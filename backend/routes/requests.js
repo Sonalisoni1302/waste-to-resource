@@ -6,6 +6,7 @@ const {
   getSellerRequests,
   updateRequestStatus,
   getRequestById,
+  setNegotiatedPrice,
   createTestRequest
 } = require('../controllers/requestController');
 
@@ -22,7 +23,7 @@ router.post('/test', authorize('buyer'), createTestRequest);
 // @route   POST /api/requests
 // @desc    Create a new request
 // @access  Private (buyer only)
-router.post('/', authorize('buyer'), createRequest);
+router.post('/', createRequest);
 
 // @route   GET /api/requests/buyer
 // @desc    Get requests for buyer
@@ -38,6 +39,11 @@ router.get('/seller', authorize('seller'), getSellerRequests);
 // @desc    Get specific request by ID
 // @access  Private
 router.get('/:id', getRequestById);
+
+// @route   PUT /api/requests/:id/set-price
+// @desc    Set negotiated price for a specific request
+// @access  Private (seller only)
+router.put('/:id/set-price', authorize('seller'), setNegotiatedPrice);
 
 // @route   PUT /api/requests/:id/status
 // @desc    Update request status (accept/reject)

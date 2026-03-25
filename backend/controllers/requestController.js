@@ -173,8 +173,95 @@ const getSellerRequests = async (req, res) => {
   }
 };
 
+// Set negotiated price for a specific request
+const setNegotiatedPrice = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { negotiatedPrice } = req.body;
+    const userId = req.user.id;
+
+    // Validate negotiated price
+    if (!negotiatedPrice || negotiatedPrice <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Valid negotiated price is required'
+      });
+    }
+
+    // Get request with listing details
+    const request = await Request.findById(id).populate('listing');
+
+    if (!request) {
+      return res.status(404).json({
+        success: false,
+        message: 'Request not found'
+      });
+    }
+
+    // Check if user is seller of this listing
+    if (request.listing.seller.toString() !== userId) {
+      return res.status(403).json({
+        success: false,
+        message: 'Only seller can set negotiated price'
+      });
+    }
+
+    // Update request with negotiated price
+    const updatedRequest = await Request.findByIdAndUpdate(
+      id,
+      {
+        negotiatedPrice: negotiatedPrice,
+        isNegotiated: true,
+        updatedAt: Date.now()
+      },
+      { new: true, runValidators: true }
+    ).populate([
+      { path: 'buyer', select: 'name email' },
+      { path: 'seller', select: 'name email' },
+      { path: 'listing', select: 'title price imageUrl' }
+    ]);
+
+    // Also update the corresponding chat with negotiated price
+    const Chat = require('../models/Chat');
+    await Chat.findOneAndUpdate(
+      { request: id },
+      {
+        negotiatedPrice: negotiatedPrice,
+        isNegotiated: true,
+        updatedAt: Date.now()
+      },
+      { new: true }
+    );
+
+    // Create notification for buyer about negotiated price
+    await createNotification(
+      request.buyer,
+      'status',
+      'Price Negotiated',
+      `Seller has offered a custom price of ₹${negotiatedPrice} for your request`,
+      updatedRequest._id,
+      'request',
+      userId,
+      'seller'
+    );
+
+    res.json({
+      success: true,
+      data: updatedRequest,
+      message: 'Negotiated price set successfully'
+    });
+  } catch (error) {
+    console.error('Error setting negotiated price:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to set negotiated price',
+      error: error.message
+    });
+  }
+};
+
 // Create a test request for notification testing
-exports.createTestRequest = async (req, res) => {
+const createTestRequest = async (req, res) => {
   try {
     const { title, message, listingId } = req.body;
     const userId = req.user.id;
@@ -347,5 +434,6 @@ module.exports = {
   getSellerRequests,
   updateRequestStatus,
   getRequestById,
+  setNegotiatedPrice,
   createTestRequest
 };

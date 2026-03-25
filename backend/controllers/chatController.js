@@ -54,11 +54,19 @@ const getUserChats = async (req, res) => {
       participants: req.user.id
     })
     .populate('participants', 'name email')
-    .populate('listing', 'title imageUrl')
-    .populate('request', 'status')
+    .populate('listing', 'title imageUrl price seller')
+    .populate({
+      path: 'request',
+      select: '_id status negotiatedPrice isNegotiated'
+    })
     .sort({ updatedAt: -1 });
 
     console.log('✅ Chats fetched:', chats.length);
+    console.log('🔍 Chat data sample:', chats[0] ? {
+      chatId: chats[0]._id,
+      requestId: chats[0].request?._id,
+      requestData: chats[0].request
+    } : 'No chats found');
     
     res.json({
       success: true,
@@ -82,8 +90,12 @@ const getChatById = async (req, res) => {
     
     const chat = await Chat.findById(req.params.id)
       .populate('participants', 'name email')
-      .populate('listing', 'title imageUrl description')
+      .populate('listing', 'title imageUrl description price seller')
       .populate('messages.sender', 'name email')
+      .populate({
+        path: 'request',
+        select: '_id status negotiatedPrice isNegotiated'
+      })
       .sort({ 'messages.createdAt': 1 });
 
     if (!chat) {

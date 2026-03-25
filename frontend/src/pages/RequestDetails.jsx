@@ -204,8 +204,20 @@ const RequestDetails = () => {
                   <div className="flex items-center space-x-2">
                     <DollarSign className="w-5 h-5 text-gray-400" />
                     <div>
-                      <span className="font-medium">Offered Price:</span>
-                      <span className="text-gray-600">${request.listing?.price || 'N/A'}</span>
+                      <span className="font-medium">Price:</span>
+                      <span className="text-gray-600">
+                        {request.negotiatedPrice ? (
+                          <div className="flex items-center space-x-2">
+                            <span className="line-through text-gray-400">₹{request.listing?.price || 'N/A'}</span>
+                            <span className="text-green-600 font-semibold">₹{request.negotiatedPrice}</span>
+                            <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">
+                              Negotiated Price
+                            </span>
+                          </div>
+                        ) : (
+                          <span>₹{request.listing?.price || 'N/A'}</span>
+                        )}
+                      </span>
                     </div>
                   </div>
                   

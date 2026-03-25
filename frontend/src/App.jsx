@@ -8,6 +8,7 @@ import Register from './pages/Register';
 import Marketplace from './pages/Marketplace';
 import ListingDetails from './pages/ListingDetails';
 import RequestDetails from './pages/RequestDetails';
+import ChatWithNegotiation from './components/ChatWithNegotiation';
 import SellerDashboard from './pages/SellerDashboard';
 import BuyerDashboard from './pages/BuyerDashboard';
 import SalesAnalytics from './pages/SalesAnalytics';
@@ -17,17 +18,7 @@ import BuyerOffers from './pages/BuyerOffers';
 // Import placeholder components for missing routes
 const ChatPage = () => {
   const { id } = useParams();
-  return (
-    <div className="min-h-screen bg-gray-50 p-8">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl font-bold text-gray-900 mb-4">Chat</h1>
-        <div className="bg-white rounded-lg shadow p-6">
-          <p className="text-gray-600">Chat ID: {id}</p>
-          <p className="text-gray-500 mt-2">Chat interface would be implemented here</p>
-        </div>
-      </div>
-    </div>
-  );
+  return <ChatWithNegotiation chatId={id} onClose={() => window.history.back()} />;
 };
 
 const OrdersPage = () => {
