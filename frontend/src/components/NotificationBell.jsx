@@ -1,26 +1,89 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Bell, X, Check, Trash2, CheckCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
-import io from 'socket.io-client';
+import api from '../services/api';
+import { Bell, Check, Trash2, User, Package, DollarSign, MessageSquare, ShoppingBag, CheckCircle } from 'lucide-react';
 
 const NotificationBell = () => {
-  const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
-  const { user } = useAuth();
-  const navigate = useNavigate();
+  const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const navigate = useNavigate();
+  const { user } = useAuth();
 
-  // Reusable function for dynamic navigation based on reference
+  // Fetch notifications on component mount
+  useEffect(() => {
+    fetchNotifications();
+  }, []);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const fetchNotifications = async () => {
+    try {
+      const response = await api.get('/notifications');
+      if (response.data.success) {
+        setNotifications(response.data.data);
+        const unread = response.data.data.filter(n => !n.isRead).length;
+        setUnreadCount(unread);
+      }
+    } catch (error) {
+      console.error('❌ Error fetching notifications:', error);
+    }
+  };
+
+  const markAsRead = async (notificationId) => {
+    try {
+      await api.put(`/notifications/${notificationId}/read`);
+      setNotifications(prev => 
+        prev.map(n => n._id === notificationId ? { ...n, isRead: true } : n)
+      );
+      setUnreadCount(prev => Math.max(0, prev - 1));
+    } catch (error) {
+      console.error('❌ Error marking notification as read:', error);
+    }
+  };
+
+  const deleteNotification = async (notificationId) => {
+    try {
+      await api.delete(`/notifications/${notificationId}`);
+      setNotifications(prev => {
+        const updated = prev.filter(n => n._id !== notificationId);
+        const unread = updated.filter(n => !n.isRead).length;
+        setUnreadCount(unread);
+        return updated;
+      });
+    } catch (error) {
+      console.error('❌ Error deleting notification:', error);
+    }
+  };
+
   const handleNotificationClick = (notification) => {
     console.log('🔗 Notification clicked:', notification);
+    console.log('🔗 Notification data:', {
+      referenceType: notification.referenceType,
+      referenceId: notification.referenceId,
+      title: notification.title,
+      isRead: notification.isRead
+    });
     
     // Mark notification as read
     if (!notification.isRead) {
       markAsRead(notification._id);
     }
+    
+    // Close dropdown
+    setIsOpen(false);
     
     // Dynamic navigation based on referenceType and referenceId
     if (notification.referenceId && notification.referenceType) {
@@ -42,183 +105,84 @@ const NotificationBell = () => {
           navigate(`/listing/${referenceId}`);
           break;
         case 'request':
-          console.log('🔗 Navigating to request:', `/requests/${referenceId}`);
-          navigate(`/requests/${referenceId}`);
+          console.log('🔗 Navigating to seller dashboard requests section');
+          navigate('/seller-dashboard', { state: { fromNotification: true, showRequests: true } });
           break;
         default:
           console.warn(`Unknown referenceType: ${referenceType}`);
+          console.log('🔗 Navigation attempted with data:', { referenceType, referenceId });
       }
     } else {
       console.log('🔗 No navigation data available');
     }
-    
-    // Close dropdown after navigation
-    setIsOpen(false);
   };
 
-  // Group notifications by time (Today, Yesterday, Earlier)
-  const groupNotificationsByTime = (notifications) => {
-    const groups = { today: [], yesterday: [], earlier: [] };
-    
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const yesterday = new Date(today);
-    yesterday.setDate(yesterday.getDate() - 1);
-    
-    notifications.forEach(notification => {
-      const notificationDate = new Date(notification.createdAt);
-      
-      if (notificationDate >= today) {
-        groups.today.push(notification);
-      } else if (notificationDate >= yesterday && notificationDate < today) {
-        groups.yesterday.push(notification);
-      } else {
-        groups.earlier.push(notification);
-      }
-    });
-    
-    return groups;
+  const clearAllNotifications = async () => {
+    try {
+      await api.delete('/notifications/clear-all');
+      setNotifications([]);
+      setUnreadCount(0);
+      setIsOpen(false);
+    } catch (error) {
+      console.error('❌ Error clearing notifications:', error);
+    }
   };
 
-  // Get icon based on notification type
   const getNotificationIcon = (type) => {
     switch (type) {
-      case 'request':
-        return '📋';
       case 'message':
-        return '💬';
-      case 'status':
-        return '📊';
+        return <MessageSquare className="w-4 h-4 text-blue-600" />;
+      case 'request':
+        return <Package className="w-4 h-4 text-green-600" />;
       case 'order':
-        return '🛒';
+        return <ShoppingBag className="w-4 h-4 text-purple-600" />;
+      case 'payment':
+        return <DollarSign className="w-4 h-4 text-yellow-600" />;
+      case 'system':
+        return <Bell className="w-4 h-4 text-gray-600" />;
       default:
-        return '🔔';
+        return <Bell className="w-4 h-4 text-gray-600" />;
     }
   };
 
-  // Format time relative to now
-  const formatTime = (dateString) => {
+  const formatTimeAgo = (dateString) => {
     const date = new Date(dateString);
     const now = new Date();
-    const diff = now - date;
-    const minutes = Math.floor(diff / 60000);
-    const hours = Math.floor(minutes / 60);
-    const days = Math.floor(hours / 24);
-
-    if (days > 0) return `${days}d ago`;
-    if (hours > 0) return `${hours}h ago`;
-    if (minutes > 0) return `${minutes}m ago`;
-    return 'Just now';
-  };
-
-  // Fetch notifications from API
-  const fetchNotifications = async () => {
-    try {
-      const response = await api.get('/notifications');
-      setNotifications(response.data.data);
-      setUnreadCount(response.data.unreadCount || 0);
-    } catch (error) {
-      console.error('Error fetching notifications:', error);
-    }
-  };
-
-  // Mark notification as read
-  const markAsRead = async (notificationId) => {
-    try {
-      await api.put(`/notifications/${notificationId}/read`);
-      setNotifications(prev => 
-        prev.map(notif => 
-          notif._id === notificationId ? { ...notif, isRead: true } : notif
-        )
-      );
-      setUnreadCount(prev => Math.max(0, prev - 1));
-    } catch (error) {
-      console.error('Error marking notification as read:', error);
-    }
-  };
-
-  // Mark all notifications as read
-  const markAllAsRead = async () => {
-    try {
-      await api.put('/notifications/read-all');
-      setNotifications(prev => 
-        prev.map(notif => ({ ...notif, isRead: true }))
-      );
-      setUnreadCount(0);
-    } catch (error) {
-      console.error('Error marking all notifications as read:', error);
-    }
-  };
-
-  // Delete notification
-  const deleteNotification = async (notificationId) => {
-    try {
-      await api.delete(`/notifications/${notificationId}`);
-      setNotifications(prev => prev.filter(notif => notif._id !== notificationId));
-      if (notifications.find(n => n._id === notificationId && !n.isRead)) {
-        setUnreadCount(prev => Math.max(0, prev - 1));
-      }
-    } catch (error) {
-      console.error('Error deleting notification:', error);
-    }
-  };
-
-  // Render notification group with header
-  const renderNotificationGroup = (title, notifications) => {
-    if (notifications.length === 0) return null;
+    const diffInSeconds = Math.floor((now - date) / 1000);
     
+    if (diffInSeconds < 60) return 'just now';
+    if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} mins ago`;
+    if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} hours ago`;
+    if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)} days ago`;
+    if (diffInSeconds < 2592000) return `${Math.floor(diffInSeconds / 604800)} weeks ago`;
+    if (diffInSeconds < 31536000) return `${Math.floor(diffInSeconds / 2592000)} months ago`;
+    return `${Math.floor(diffInSeconds / 31536000)} years ago`;
+  };
+
+  const renderNotificationGroup = (title, notifications) => {
+    if (!notifications.length) return null;
+
     return (
       <div className="mb-4">
-        <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-4">
-          {title}
-        </h4>
-        {notifications.map((notification) => (
-          <div 
-            key={notification._id}
-            className={`p-4 border-b border-gray-50 hover:bg-gray-50 transition-all duration-200 cursor-pointer ${
-              !notification.isRead ? 'bg-gradient-to-r from-blue-50 to-transparent border-l-4 border-l-blue-500' : ''
-            }`}
-            onClick={() => handleNotificationClick(notification)}
-          >
-            <div className="flex items-start justify-between">
-              <div className="flex-1">
-                <div className="flex items-center space-x-2 mb-1">
-                  <span className="text-lg">
-                    {getNotificationIcon(notification.type)}
-                  </span>
-                  {!notification.isRead && (
-                    <span className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
-                  )}
-                </div>
-                <h4 className="font-semibold text-gray-900 text-sm mb-1">
-                  {notification.title}
-                </h4>
-                <p className="text-gray-600 text-sm mb-2">
-                  {notification.message}
-                </p>
-                {notification.senderName && (
-                  <p className="text-xs text-gray-500 mb-1">
-                    From: <span className="font-medium">{notification.senderName}</span> 
-                    <span className="ml-1 text-xs bg-gray-100 px-2 py-0.5 rounded">
-                      {notification.senderRole}
-                    </span>
-                  </p>
-                )}
-                <p className="text-gray-400 text-xs">
-                  {formatTime(notification.createdAt)}
-                </p>
+        <h4 className="text-sm text-gray-500 mb-2">{title}</h4>
+        <div className="space-y-2">
+          {notifications.map(notification => (
+            <div key={notification._id} className="flex items-center justify-between p-3 bg-white rounded-lg shadow-sm hover:bg-gray-50 transition-colors">
+              <div className="flex items-center space-x-3">
+                {getNotificationIcon(notification.type)}
+                <div className="text-sm text-gray-600">{notification.message}</div>
               </div>
-              <div className="flex items-center space-x-1 ml-2">
+              <div className="flex items-center gap-2 ml-2">
                 {!notification.isRead && (
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       markAsRead(notification._id);
                     }}
-                    className="p-1.5 text-blue-600 hover:bg-blue-100 rounded-full transition-colors"
+                    className="text-blue-600 hover:text-blue-800"
                     title="Mark as read"
                   >
-                    <Check className="h-4 w-4" />
+                    <Check className="w-3 h-3" />
                   </button>
                 )}
                 <button
@@ -226,41 +190,27 @@ const NotificationBell = () => {
                     e.stopPropagation();
                     deleteNotification(notification._id);
                   }}
-                  className="p-1.5 text-red-600 hover:bg-red-100 rounded-full transition-colors"
+                  className="text-red-600 hover:text-red-800"
                   title="Delete notification"
                 >
-                  <Trash2 className="h-4 w-4" />
+                  <Trash2 className="w-3 h-3" />
                 </button>
               </div>
+              <p className="text-xs text-gray-500 mt-2">
+                {formatTimeAgo(notification.createdAt)}
+              </p>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     );
   };
 
   useEffect(() => {
     if (!user) return;
-
-    // Initialize socket connection
-    const socket = io(process.env.REACT_APP_API_URL || 'http://localhost:5002');
     
-    // Join user's notification room
-    socket.emit('join', user.id);
-    
-    // Listen for real-time notifications
-    socket.on('notification', (notification) => {
-      setNotifications(prev => [notification, ...prev]);
-      setUnreadCount(prev => prev + 1);
-    });
-
     // Fetch initial notifications
     fetchNotifications();
-
-    // Close socket on unmount
-    return () => {
-      socket.disconnect();
-    };
   }, [user]);
 
   // Close dropdown when clicking outside
@@ -277,7 +227,25 @@ const NotificationBell = () => {
     };
   }, [isOpen]);
 
-  const groupedNotifications = groupNotificationsByTime(notifications);
+  const groupedNotifications = {
+    today: [],
+    yesterday: [],
+    earlier: []
+  };
+
+  notifications.forEach(notification => {
+    const date = new Date(notification.createdAt);
+    const now = new Date();
+    const diffInSeconds = Math.floor((now - date) / 1000);
+
+    if (diffInSeconds < 86400) {
+      groupedNotifications.today.push(notification);
+    } else if (diffInSeconds < 172800) {
+      groupedNotifications.yesterday.push(notification);
+    } else {
+      groupedNotifications.earlier.push(notification);
+    }
+  });
 
   return (
     <div className="relative" ref={dropdownRef}>
@@ -301,21 +269,14 @@ const NotificationBell = () => {
           <div className="flex items-center justify-between p-4 border-b border-gray-100 bg-gradient-to-r from-blue-50 to-green-50">
             <h3 className="font-bold text-gray-900 text-lg">Notifications</h3>
             <div className="flex items-center space-x-2">
-              {unreadCount > 0 && (
+              {notifications.length > 0 && (
                 <button
-                  onClick={markAllAsRead}
-                  className="text-sm text-blue-600 hover:text-blue-800 flex items-center px-2 py-1 rounded hover:bg-blue-100 transition-colors"
+                  onClick={() => navigate('/notifications')}
+                  className="text-sm text-blue-600 hover:text-blue-800 font-medium"
                 >
-                  <CheckCircle className="h-4 w-4 mr-1" />
-                  Mark all read
+                  View All
                 </button>
               )}
-              <button
-                onClick={() => setIsOpen(false)}
-                className="text-gray-400 hover:text-gray-600 p-1 rounded hover:bg-gray-100 transition-colors"
-              >
-                <X className="h-5 w-5" />
-              </button>
             </div>
           </div>
 

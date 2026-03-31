@@ -4,6 +4,8 @@
   "description": "Simplified frontend for Waste-to-Resource Marketplace",
   "private": true,
   "dependencies": {
+    "@stripe/react-stripe-js": "^6.0.0",
+    "@stripe/stripe-js": "^9.0.0",
     "autoprefixer": "^10.4.15",
     "axios": "^1.5.0",
     "chart.js": "^4.5.1",

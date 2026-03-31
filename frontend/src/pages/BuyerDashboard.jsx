@@ -202,6 +202,32 @@ const BuyerDashboard = () => {
     }
   };
 
+  const handleBuyNow = (request) => {
+    console.log('🛒 Buy Now clicked for request:', request);
+    console.log('🛒 User data:', user);
+    
+    const paymentData = {
+      requestId: request._id,
+      listingId: request.listing?._id,
+      sellerId: request.seller?._id,
+      buyerId: user.id,
+      amount: request.offerPrice,
+      title: request.listing?.title,
+      description: request.listing?.description,
+      imageUrl: request.listing?.imageUrl,
+      sellerName: request.seller?.name,
+      buyerName: user.name,
+      requestDetails: request
+    };
+    
+    console.log('🛒 Navigating to payment page with data:', paymentData);
+    
+    // Navigate to payment page with request data
+    navigate('/payment', { 
+      state: paymentData
+    });
+  };
+
   const handleViewTracking = (order) => {
     setTrackingModal({ isOpen: true, order });
   };
@@ -597,6 +623,19 @@ const BuyerDashboard = () => {
                                 <p className="font-medium">{new Date(request.createdAt).toLocaleDateString()}</p>
                               </div>
                             </div>
+                            
+                            {/* Buy Now Button for Accepted Requests */}
+                            {request.status === 'accepted' && (
+                              <div className="mt-4">
+                                <button
+                                  onClick={() => handleBuyNow(request)}
+                                  className="px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-transparent rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 flex items-center"
+                                >
+                                  <ShoppingCart className="w-4 h-4 mr-2" />
+                                  Buy Now
+                                </button>
+                              </div>
+                            )}
                           </div>
                         </div>
                       </div>

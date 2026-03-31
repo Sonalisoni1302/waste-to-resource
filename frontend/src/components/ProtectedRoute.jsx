@@ -21,14 +21,31 @@ const ProtectedRoute = ({ children, requiredRole }) => {
   }
 
   // Check role requirements
-  if (requiredRole && user?.role !== requiredRole) {
-    // Redirect to appropriate dashboard based on user role
-    if (user?.role === 'seller') {
-      return <Navigate to="/seller-dashboard" replace />;
-    } else if (user?.role === 'buyer') {
-      return <Navigate to="/buyer-dashboard" replace />;
+  if (requiredRole) {
+    // Handle array of roles
+    if (Array.isArray(requiredRole)) {
+      if (!requiredRole.includes(user?.role)) {
+        // Redirect to appropriate dashboard based on user role
+        if (user?.role === 'seller') {
+          return <Navigate to="/seller-dashboard" replace />;
+        } else if (user?.role === 'buyer') {
+          return <Navigate to="/buyer-dashboard" replace />;
+        } else {
+          return <Navigate to="/login" replace />;
+        }
+      }
     } else {
-      return <Navigate to="/" replace />;
+      // Handle single role
+      if (user?.role !== requiredRole) {
+        // Redirect to appropriate dashboard based on user role
+        if (user?.role === 'seller') {
+          return <Navigate to="/seller-dashboard" replace />;
+        } else if (user?.role === 'buyer') {
+          return <Navigate to="/buyer-dashboard" replace />;
+        } else {
+          return <Navigate to="/login" replace />;
+        }
+      }
     }
   }
 

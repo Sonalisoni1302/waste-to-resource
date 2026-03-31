@@ -14,6 +14,9 @@ import BuyerDashboard from './pages/BuyerDashboard';
 import SalesAnalytics from './pages/SalesAnalytics';
 import Earnings from './pages/Earnings';
 import BuyerOffers from './pages/BuyerOffers';
+import PaymentTestPage from './pages/PaymentTestPage';
+import PaymentPage from './pages/PaymentPage';
+import NotificationsPage from './pages/NotificationsPage';
 
 // Import placeholder components for missing routes
 const ChatPage = () => {
@@ -94,6 +97,30 @@ function App() {
               element={
                 <ProtectedRoute requiredRole="seller">
                   <BuyerOffers />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/payment-test" 
+              element={
+                <ProtectedRoute requiredRole="buyer">
+                  <PaymentTestPage />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/payment" 
+              element={
+                <ProtectedRoute requiredRole={["buyer", "seller"]}>
+                  <PaymentPage />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/notifications" 
+              element={
+                <ProtectedRoute>
+                  <NotificationsPage />
                 </ProtectedRoute>
               } 
             />

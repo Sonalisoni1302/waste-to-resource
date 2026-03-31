@@ -92,7 +92,13 @@ const orderSchema = new mongoose.Schema({
   paymentId: {
     type: String // Transaction ID from payment gateway
   },
+  paymentIntentId: {
+    type: String // Stripe payment intent ID
+  },
   paymentDate: {
+    type: Date
+  },
+  paidAt: {
     type: Date
   },
   

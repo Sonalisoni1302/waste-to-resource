@@ -54,6 +54,10 @@ const userSchema = new mongoose.Schema({
   phone: {
     type: String,
     trim: true
+  },
+  stripeCustomerId: {
+    type: String,
+    default: null
   }
 }, {
   timestamps: true

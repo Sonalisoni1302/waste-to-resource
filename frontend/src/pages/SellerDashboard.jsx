@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import Navbar from '../components/Navbar';
@@ -25,10 +25,12 @@ import {
   Image,
   FileText,
   MessageSquare,
-  MessageCircle
+  MessageCircle,
+  ShoppingCart
 } from 'lucide-react';
 
 const SellerDashboard = () => {
+  const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [dashboardData, setDashboardData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -72,6 +74,13 @@ const SellerDashboard = () => {
   useEffect(() => {
     fetchChats(); // Load chats on component mount
   }, []);
+
+  // Check if we should show requests section (e.g., from notification)
+  useEffect(() => {
+    if (location.state?.showRequests || location.state?.fromNotification) {
+      setActiveSection('requests');
+    }
+  }, [location.state]);
 
 
   const fetchRequests = async () => {
@@ -180,6 +189,28 @@ const SellerDashboard = () => {
   const handleLogout = () => {
     logout();
     navigate('/login');
+  };
+
+  const handleBuyNow = (request) => {
+    // Navigate to payment page with request data
+    navigate('/payment', { 
+      state: { 
+        request: {
+          _id: request._id,
+          listingId: request.listing?._id,
+          listingTitle: request.listing?.title,
+          listingImage: request.listing?.imageUrl,
+          buyerId: request.buyer?._id,
+          buyerName: request.buyer?.name,
+          buyerEmail: request.buyer?.email,
+          quantity: request.quantity || 1,
+          unitPrice: request.negotiatedPrice || request.offerPrice || request.listing?.price,
+          totalAmount: (request.negotiatedPrice || request.offerPrice || request.listing?.price) * (request.quantity || 1),
+          message: request.message,
+          negotiatedPrice: request.negotiatedPrice
+        }
+      }
+    });
   };
 
   if (isLoading) {
@@ -378,137 +409,146 @@ const SellerDashboard = () => {
                     <h2 className="text-lg font-semibold text-gray-900">Buyer Requests</h2>
                   </div>
                   <div className="divide-y divide-gray-200">
-                    {requests.length === 0 ? (
-                      <div className="text-center py-12">
-                        <Users className="mx-auto h-12 w-12 text-gray-400" />
-                        <h3 className="mt-2 text-sm font-medium text-gray-900">No requests yet</h3>
-                        <p className="mt-1 text-sm text-gray-500">When buyers send requests, they will appear here</p>
-                      </div>
-                    ) : (
-                      requests.map((request) => (
-                        <div key={request._id} className="bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-100">
-                          <div className="flex flex-col lg:flex-row">
-                            {/* Left Side - Request Details */}
-                            <div className="flex-1 p-4">
-                              {/* Header Section */}
-                              <div className="flex items-start justify-between mb-4">
-                                <div className="flex items-center space-x-3">
-                                  <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
-                                    <Users className="w-5 h-5 text-white" />
+                    {requests.length > 0 ? (
+                      <div className="space-y-4">
+                        {console.log('🔍 Rendering requests:', requests.map(r => ({ id: r._id, status: r.status, buyer: r.buyer?.name })))}
+                        {requests.map((request) => (
+                          <div key={request._id} className="bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-100">
+                            <div className="flex flex-col lg:flex-row">
+                              {/* Left Side - Request Details */}
+                              <div className="flex-1 p-4">
+                                {/* Header Section */}
+                                <div className="flex items-start justify-between mb-4">
+                                  <div className="flex items-center space-x-3">
+                                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                                      <Users className="w-5 h-5 text-white" />
+                                    </div>
+                                    <div>
+                                      <h3 className="text-lg font-bold text-gray-900">{request.buyer?.name}</h3>
+                                      <p className="text-xs text-gray-500">{request.buyer?.email}</p>
+                                    </div>
+                                  </div>
+                                  <div className="text-right">
+                                    <span className={`inline-flex px-3 py-1 text-xs font-semibold rounded-full ${request.status === 'pending' ? 'bg-amber-100 text-amber-800 border border-amber-200' :
+                                        request.status === 'accepted' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' :
+                                          'bg-rose-100 text-rose-800 border border-rose-200'
+                                      }`}>
+                                      {request.status === 'pending' ? '⏳ Pending' :
+                                        request.status === 'accepted' ? '✅ Accepted' : '❌ Rejected'}
+                                    </span>
+                                  </div>
+                                </div>
+
+                                {/* Request Details */}
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                  <div>
+                                    <p className="text-sm font-medium text-gray-700">Product Image</p>
+                                    {request.listing?.imageUrl ? (
+                                      <img
+                                        src={request.listing.imageUrl}
+                                        alt={request.listing.title}
+                                        className="w-20 h-20 object-cover rounded-lg border border-gray-200"
+                                      />
+                                    ) : (
+                                      <div className="w-20 h-20 bg-gray-200 rounded-lg flex items-center justify-center">
+                                        <Package className="w-8 h-8 text-gray-400" />
+                                      </div>
+                                    )}
                                   </div>
                                   <div>
-                                    <h3 className="text-lg font-bold text-gray-900">{request.buyer?.name}</h3>
-                                    <p className="text-xs text-gray-500">{request.buyer?.email}</p>
+                                    <p className="text-sm font-medium text-gray-700">Listing</p>
+                                    <p className="text-sm text-gray-900">{request.listing?.title}</p>
+                                    <p className="text-xs text-gray-500">ID: {request.listing?._id}</p>
+                                  </div>
+                                  <div>
+                                    <p className="text-sm font-medium text-gray-700">Offer Price</p>
+                                    {request.negotiatedPrice ? (
+                                      <div className="flex items-center space-x-2">
+                                        <span className="text-sm text-gray-900 line-through">
+                                          ₹{request.offerPrice || request.listing?.price}
+                                        </span>
+                                        <span className="text-sm text-green-600 font-semibold">
+                                          ₹{request.negotiatedPrice}
+                                        </span>
+                                        <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">
+                                          Negotiated
+                                        </span>
+                                      </div>
+                                    ) : (
+                                      <p className="text-sm text-gray-900">₹{request.offerPrice || request.listing?.price}</p>
+                                    )}
                                   </div>
                                 </div>
-                                <div className="text-right">
-                                  <span className={`inline-flex px-3 py-1 text-xs font-semibold rounded-full ${request.status === 'pending' ? 'bg-amber-100 text-amber-800 border border-amber-200' :
-                                      request.status === 'accepted' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' :
-                                        'bg-rose-100 text-rose-800 border border-rose-200'
-                                    }`}>
-                                    {request.status === 'pending' ? '⏳ Pending' :
-                                      request.status === 'accepted' ? '✅ Accepted' : '❌ Rejected'}
-                                  </span>
-                                </div>
-                              </div>
 
-                              {/* Request Details */}
-                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                                <div>
-                                  <p className="text-sm font-medium text-gray-700">Product Image</p>
-                                  {request.listing?.imageUrl ? (
-                                    <img
-                                      src={request.listing.imageUrl}
-                                      alt={request.listing.title}
-                                      className="w-20 h-20 object-cover rounded-lg border border-gray-200"
-                                    />
-                                  ) : (
-                                    <div className="w-20 h-20 bg-gray-200 rounded-lg flex items-center justify-center">
-                                      <Package className="w-8 h-8 text-gray-400" />
-                                    </div>
-                                  )}
-                                </div>
-                                <div>
-                                  <p className="text-sm font-medium text-gray-700">Listing</p>
-                                  <p className="text-sm text-gray-900">{request.listing?.title}</p>
-                                  <p className="text-xs text-gray-500">ID: {request.listing?._id}</p>
-                                </div>
-                                <div>
-                                  <p className="text-sm font-medium text-gray-700">Offer Price</p>
-                                  {request.negotiatedPrice ? (
-                                    <div className="flex items-center space-x-2">
-                                      <span className="text-sm text-gray-900 line-through">
-                                        ₹{request.offerPrice || request.listing?.price}
-                                      </span>
-                                      <span className="text-sm text-green-600 font-semibold">
-                                        ₹{request.negotiatedPrice}
-                                      </span>
-                                      <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">
-                                        Negotiated
-                                      </span>
-                                    </div>
-                                  ) : (
-                                    <p className="text-sm text-gray-900">₹{request.offerPrice || request.listing?.price}</p>
-                                  )}
-                                </div>
-                              </div>
-
-                              {/* Buyer Message */}
-                              {request.message && (
-                                <div className="mb-4">
-                                  <p className="text-sm font-medium text-gray-700 mb-1">Buyer Message</p>
-                                  <p className="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">{request.message}</p>
-                                </div>
-                              )}
-
-                              {/* Response Message */}
-                              {request.responseMessage && (
-                                <div className="mb-4">
-                                  <p className="text-sm font-medium text-gray-700 mb-1">Your Response</p>
-                                  <p className="text-sm text-gray-600 bg-blue-50 p-3 rounded-lg">{request.responseMessage}</p>
-                                </div>
-                              )}
-
-                              {/* Timestamps */}
-                              <div className="flex items-center justify-between text-xs text-gray-500 mb-4">
-                                <p>Received: {new Date(request.createdAt).toLocaleDateString()} {new Date(request.createdAt).toLocaleTimeString()}</p>
-                                {request.updatedAt && request.updatedAt !== request.createdAt && (
-                                  <p>Updated: {new Date(request.updatedAt).toLocaleDateString()}</p>
+                                {/* Buyer Message */}
+                                {request.message && (
+                                  <div className="mb-4">
+                                    <p className="text-sm font-medium text-gray-700 mb-1">Buyer Message</p>
+                                    <p className="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">{request.message}</p>
+                                  </div>
                                 )}
-                              </div>
 
-                              {/* Action Buttons */}
-                              {request.status === 'pending' && (
-                                <div className="flex gap-3">
-                                  <button
-                                    onClick={() => setResponseModal({
-                                      isOpen: true,
-                                      requestId: request._id,
-                                      status: 'accepted',
-                                      responseMessage: ''
-                                    })}
-                                    className="px-4 py-2 text-sm font-medium text-white bg-green-600 border border-transparent rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
-                                  >
-                                    Accept Request
-                                  </button>
-                                  <button
-                                    onClick={() => setResponseModal({
-                                      isOpen: true,
-                                      requestId: request._id,
-                                      status: 'rejected',
-                                      responseMessage: ''
-                                    })}
-                                    className="px-4 py-2 text-sm font-medium text-white bg-red-600 border border-transparent rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
-                                  >
-                                    Reject Request
-                                  </button>
+                                {/* Response Message */}
+                                {request.responseMessage && (
+                                  <div className="mb-4">
+                                    <p className="text-sm font-medium text-gray-700 mb-1">Your Response</p>
+                                    <p className="text-sm text-gray-600 bg-blue-50 p-3 rounded-lg">{request.responseMessage}</p>
+                                  </div>
+                                )}
+
+                                {/* Timestamps */}
+                                <div className="flex items-center justify-between text-xs text-gray-500 mb-4">
+                                  <p>Received: {new Date(request.createdAt).toLocaleDateString()} {new Date(request.createdAt).toLocaleTimeString()}</p>
+                                  {request.updatedAt && request.updatedAt !== request.createdAt && (
+                                    <p>Updated: {new Date(request.updatedAt).toLocaleDateString()}</p>
+                                  )}
                                 </div>
-                              )}
+
+                                {/* Action Buttons */}
+                                {request.status === 'pending' && (
+                                  <div className="flex gap-3">
+                                    <button
+                                      onClick={() => setResponseModal({
+                                        isOpen: true,
+                                        requestId: request._id,
+                                        status: 'accepted',
+                                        responseMessage: ''
+                                      })}
+                                      className="px-4 py-2 text-sm font-medium text-white bg-green-600 border border-transparent rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+                                    >
+                                      Accept Request
+                                    </button>
+                                    <button
+                                      onClick={() => setResponseModal({
+                                        isOpen: true,
+                                        requestId: request._id,
+                                        status: 'rejected',
+                                        responseMessage: ''
+                                      })}
+                                      className="px-4 py-2 text-sm font-medium text-white bg-red-600 border border-transparent rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
+                                    >
+                                      Reject Request
+                                    </button>
+                                  </div>
+                                )}
+                                
+                                {/* Debug: Show request status */}
+                                <div className="text-xs text-gray-500 mt-2">
+                                  Debug: Status = "{request.status}"
+                                </div>
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      ))
-                    )}
+                        ))
+                      }
+                    </div>
+                  ) : (
+                    <div className="text-center py-12">
+                      <Users className="mx-auto h-12 w-12 text-gray-400" />
+                      <h3 className="mt-2 text-sm font-medium text-gray-900">No requests yet</h3>
+                      <p className="mt-1 text-sm text-gray-500">When buyers send requests, they will appear here</p>
+                    </div>
+                  )}
                   </div>
                 </div>
               </>
