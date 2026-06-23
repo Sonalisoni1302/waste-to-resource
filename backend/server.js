@@ -25,6 +25,9 @@ const paymentRoutes = require('./routes/payments');
 const app = express();
 const PORT = process.env.PORT || 5002;
 
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
+
 // Security middleware
 app.use(helmet());
 
@@ -69,17 +72,26 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 // Database connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/waste2resource')
+const MONGODB_URI = process.env.MONGODB_URI;
+
+mongoose.connect(MONGODB_URI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
 .then(() => {
   console.log('✅ MongoDB connected successfully');
   console.log('📊 Database: waste2resource');
-  console.log('🔗 Connection: mongodb://localhost:27017/waste2resource');
-  console.log('💡 You can connect with MongoDB Compass using: mongodb://localhost:27017/waste2resource');
+  if (!process.env.MONGODB_URI) {
+    console.log('💡 Using local MongoDB default: mongodb://127.0.0.1:27017/waste2resource');
+  }
 })
 .catch((err) => {
   console.error('❌ MongoDB connection error:', err);
   console.log('💡 Make sure MongoDB is running on localhost:27017');
   console.log('💡 You can start MongoDB with: mongod');
+  if (process.env.MONGODB_URI && process.env.MONGODB_URI.startsWith('mongodb+srv://')) {
+    console.log('💡 Your current MONGODB_URI is an Atlas SRV URI. If you want to use local MongoDB, update .env to use mongodb://127.0.0.1:27017/waste2resource');
+  }
 });
 
 // Routes

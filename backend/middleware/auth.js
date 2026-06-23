@@ -61,19 +61,19 @@ const protect = async (req, res, next) => {
 // Role-based authorization
 const authorize = (...roles) => {
   return (req, res, next) => {
-    console.log('🔍 Authorize check - User role:', req.user?.role);
-    console.log('🔍 Authorize check - Required roles:', roles);
-    console.log('🔍 Authorize check - User exists:', !!req.user);
+    console.log('Authorize check - User role:', req.user?.role);
+    console.log('Authorize check - Required roles:', roles);
+    console.log('Authorize check - User exists:', !!req.user);
     
     if (!req.user) {
-      console.log('❌ No user in request for authorization');
+      console.log('No user in request for authorization');
       return res.status(401).json({ 
         message: 'Access denied. Authentication required.' 
       });
     }
 
     if (!roles.includes(req.user.role)) {
-      console.log('❌ Role mismatch:', {
+      console.log('Role mismatch:', {
         userRole: req.user.role,
         requiredRoles: roles,
         authorized: roles.includes(req.user.role)
@@ -83,7 +83,7 @@ const authorize = (...roles) => {
       });
     }
 
-    console.log('✅ Authorization passed for role:', req.user.role);
+    console.log('Authorization passed for role:', req.user.role);
     next();
   };
 };
