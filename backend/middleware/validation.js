@@ -1,5 +1,5 @@
 const { body, validationResult } = require('express-validator');
-
+ 
 // Handle validation errors
 const handleValidationErrors = (req, res, next) => {
   const errors = validationResult(req);
@@ -19,15 +19,15 @@ const handleValidationErrors = (req, res, next) => {
   
   next();
 };
-
+ 
 // User registration validation
 const validateUserRegistration = [
   body('name')
     .trim()
     .isLength({ min: 2, max: 50 })
     .withMessage('Name must be between 2 and 50 characters')
-    .matches(/^[a-zA-Z\s]+$/)
-    .withMessage('Name can only contain letters and spaces'),
+    .matches(/^[a-zA-Z\s'-]+$/)
+    .withMessage('Name can only contain letters, spaces, hyphens, and apostrophes'),
   
   body('email')
     .isEmail()
@@ -50,13 +50,13 @@ const validateUserRegistration = [
     .withMessage('Location must be between 3 and 100 characters'),
   
   body('phone')
-    .optional()
+    .optional({ checkFalsy: true })
     .isMobilePhone()
     .withMessage('Please provide a valid phone number'),
   
   handleValidationErrors
 ];
-
+ 
 // User login validation
 const validateUserLogin = [
   body('email')
@@ -70,7 +70,7 @@ const validateUserLogin = [
   
   handleValidationErrors
 ];
-
+ 
 // Waste listing validation
 const validateWasteListing = [
   body('wasteType')
@@ -119,7 +119,7 @@ const validateWasteListing = [
   
   handleValidationErrors
 ];
-
+ 
 // Transaction validation
 const validateTransaction = [
   body('listingId')
@@ -154,7 +154,7 @@ const validateTransaction = [
   
   handleValidationErrors
 ];
-
+ 
 // Review validation
 const validateReview = [
   body('rating')
@@ -169,7 +169,7 @@ const validateReview = [
   
   handleValidationErrors
 ];
-
+ 
 // User profile update validation
 const validateProfileUpdate = [
   body('name')
@@ -177,8 +177,8 @@ const validateProfileUpdate = [
     .trim()
     .isLength({ min: 2, max: 50 })
     .withMessage('Name must be between 2 and 50 characters')
-    .matches(/^[a-zA-Z\s]+$/)
-    .withMessage('Name can only contain letters and spaces'),
+    .matches(/^[a-zA-Z\s'-]+$/)
+    .withMessage('Name can only contain letters, spaces, hyphens, and apostrophes'),
   
   body('location')
     .optional()
@@ -187,13 +187,13 @@ const validateProfileUpdate = [
     .withMessage('Location must be between 3 and 100 characters'),
   
   body('phone')
-    .optional()
+    .optional({ checkFalsy: true })
     .isMobilePhone()
     .withMessage('Please provide a valid phone number'),
   
   handleValidationErrors
 ];
-
+ 
 // Password change validation
 const validatePasswordChange = [
   body('currentPassword')
@@ -208,7 +208,7 @@ const validatePasswordChange = [
   
   handleValidationErrors
 ];
-
+ 
 module.exports = {
   validateUserRegistration,
   validateUserLogin,

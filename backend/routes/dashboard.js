@@ -1,6 +1,6 @@
 const express = require('express');
 const { getSellerDashboard, getBuyerDashboard } = require('../controllers/dashboardController');
-const { protect, authorize } = require('../middleware/simpleAuth');
+const { protect, authorize } = require('../middleware/auth');
 
 const router = express.Router();
 

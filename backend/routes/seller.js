@@ -1,5 +1,5 @@
 const express = require('express');
-const { protect } = require('../middleware/simpleAuth');
+const { protect } = require('../middleware/auth');
 const { upload } = require('../config/cloudinary');
 const { 
   getDashboardData, 

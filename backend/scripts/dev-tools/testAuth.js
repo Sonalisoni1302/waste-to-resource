@@ -3,7 +3,7 @@ const User = require('./models/User');
 require('dotenv').config();
 
 // Test the authorize function
-const { authorize } = require('./middleware/simpleAuth');
+const { authorize } = require('./middleware/auth');
 
 async function testAuth() {
   try {

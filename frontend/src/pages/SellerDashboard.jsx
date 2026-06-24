@@ -9,24 +9,13 @@ import SellerAnalytics from './SellerAnalytics';
 import {
   Menu,
   X,
-  Plus,
   Package,
-  DollarSign,
-  MapPin,
   Trash2,
   Edit2,
-  CheckCircle,
-  AlertCircle,
-  XCircle,
   TrendingUp,
   Users,
   LogOut,
-  Tag,
-  Image,
-  FileText,
-  MessageSquare,
-  MessageCircle,
-  ShoppingCart
+  MessageCircle
 } from 'lucide-react';
 
 const SellerDashboard = () => {
@@ -42,21 +31,78 @@ const SellerDashboard = () => {
   const [selectedChat, setSelectedChat] = useState(null);
   const [formData, setFormData] = useState({
     title: '',
-    category: '',
     wasteType: '',
-    quantity: '',
-    unit: '',
+    weight: '',
     price: '',
     description: '',
-    location: '',
-    images: []
+    location: ''
   });
+  const [imageFile, setImageFile] = useState(null);
+  const [formError, setFormError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [showAddModal, setShowAddModal] = useState(false);
-  const [editingListing, setEditingListing] = useState(null);
+  // const [editingListing, setEditingListing] = useState(null);
   const [listings, setListings] = useState([]);
 
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+
+  const resetListingForm = () => {
+    setFormData({
+      title: '',
+      wasteType: '',
+      weight: '',
+      price: '',
+      description: '',
+      location: ''
+    });
+    setImageFile(null);
+    setFormError('');
+  };
+
+  const handleListingFormChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleAddListing = async (e) => {
+    e.preventDefault();
+    setFormError('');
+
+    if (!imageFile) {
+      setFormError('Please select an image for this listing.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const data = new FormData();
+      data.append('title', formData.title);
+      data.append('wasteType', formData.wasteType);
+      data.append('weight', formData.weight);
+      data.append('price', formData.price);
+      data.append('description', formData.description);
+      data.append('location', formData.location);
+      data.append('image', imageFile);
+
+      await api.post('/listings', data, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+
+      setShowAddModal(false);
+      resetListingForm();
+      fetchListings();
+      setToast({ type: 'success', message: 'Listing created successfully!' });
+    } catch (error) {
+      const apiErrors = error.response?.data?.errors;
+      const message = apiErrors?.length
+        ? apiErrors.map((e) => e.msg || e.message).join(' ')
+        : error.response?.data?.message || 'Failed to create listing. Please try again.';
+      setFormError(message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
 
   useEffect(() => {
@@ -311,6 +357,147 @@ const SellerDashboard = () => {
                   <h1 className="text-2xl font-bold text-gray-900 mb-2">My Listings</h1>
                   <p className="text-gray-600">Manage your waste material listings</p>
                 </div>
+
+                {showAddModal && (
+                  <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                    <div className="bg-white rounded-lg shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+                      <div className="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <h2 className="text-lg font-semibold text-gray-900">Add New Listing</h2>
+                        <button
+                          onClick={() => { setShowAddModal(false); resetListingForm(); }}
+                          className="text-gray-400 hover:text-gray-600"
+                        >
+                          <X className="h-5 w-5" />
+                        </button>
+                      </div>
+
+                      <form onSubmit={handleAddListing} className="p-6 space-y-4">
+                        {formError && (
+                          <div className="bg-red-50 border border-red-200 text-red-600 text-sm px-3 py-2 rounded-md">
+                            {formError}
+                          </div>
+                        )}
+
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700">Title</label>
+                          <input
+                            type="text"
+                            name="title"
+                            required
+                            value={formData.title}
+                            onChange={handleListingFormChange}
+                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-green-500 focus:border-green-500"
+                            placeholder="e.g. Cardboard boxes, 20kg bundle"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700">Waste Type</label>
+                            <select
+                              name="wasteType"
+                              required
+                              value={formData.wasteType}
+                              onChange={handleListingFormChange}
+                              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-green-500 focus:border-green-500"
+                            >
+                              <option value="">Select type</option>
+                              <option value="Plastic">Plastic</option>
+                              <option value="Paper">Paper</option>
+                              <option value="Metal">Metal</option>
+                              <option value="Textile">Textile</option>
+                              <option value="E-waste">E-waste</option>
+                              <option value="Construction">Construction</option>
+                            </select>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700">Weight (kg)</label>
+                            <input
+                              type="number"
+                              name="weight"
+                              required
+                              min="0.1"
+                              step="0.1"
+                              value={formData.weight}
+                              onChange={handleListingFormChange}
+                              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-green-500 focus:border-green-500"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700">Price (₹)</label>
+                          <input
+                            type="number"
+                            name="price"
+                            required
+                            min="0"
+                            step="0.01"
+                            value={formData.price}
+                            onChange={handleListingFormChange}
+                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-green-500 focus:border-green-500"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700">Description</label>
+                          <textarea
+                            name="description"
+                            required
+                            rows={3}
+                            minLength={10}
+                            maxLength={500}
+                            value={formData.description}
+                            onChange={handleListingFormChange}
+                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-green-500 focus:border-green-500"
+                            placeholder="At least 10 characters"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700">Location</label>
+                          <input
+                            type="text"
+                            name="location"
+                            required
+                            value={formData.location}
+                            onChange={handleListingFormChange}
+                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-green-500 focus:border-green-500"
+                            placeholder="City, State"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700">Image</label>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            required
+                            onChange={(e) => setImageFile(e.target.files[0] || null)}
+                            className="mt-1 block w-full text-sm text-gray-600"
+                          />
+                        </div>
+
+                        <div className="flex justify-end gap-3 pt-2">
+                          <button
+                            type="button"
+                            onClick={() => { setShowAddModal(false); resetListingForm(); }}
+                            className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="submit"
+                            disabled={submitting}
+                            className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50"
+                          >
+                            {submitting ? 'Creating...' : 'Create Listing'}
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                )}
 
                 {/* Listings List */}
                 <div className="bg-white rounded-lg shadow overflow-hidden">

@@ -21,15 +21,6 @@ const ChatCard = ({ chat, onChatSelect }) => {
   const isSeller = user?.role === 'seller' && 
                    (chat.listing?.seller === user?._id || chat.listing?.seller?.toString() === user?._id);
 
-  // Debug logging
-  console.log('ChatCard Debug:', {
-    userRole: user?.role,
-    userId: user?._id,
-    listingSeller: chat.listing?.seller,
-    isSeller: isSeller,
-    chatId: chat._id
-  });
-
   const otherParticipant = chat.participants?.find(p => p._id !== user?._id);
 
   const handlePriceUpdate = async (e) => {
@@ -161,22 +152,22 @@ const ChatCard = ({ chat, onChatSelect }) => {
           </div>
         </div>
 
-        {/* Bottom Right - Small Change Price Button */}
-        <div className="absolute bottom-4 right-4">
-          {/* Temporary: Always show button for testing */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              alert('Button clicked! isSeller: ' + isSeller);
-              setShowPriceModal(true);
-            }}
-            className="bg-green-600 text-white px-3 py-1.5 rounded-lg hover:bg-green-700 transition-all duration-200 transform hover:scale-105 flex items-center space-x-1 shadow-md hover:shadow-lg text-sm font-medium"
-            title="Change Price"
-          >
-            <IndianRupee className="w-3 h-3" />
-            <span>Change</span>
-          </button>
-        </div>
+        {/* Bottom Right - Small Change Price Button (seller only) */}
+        {isSeller && (
+          <div className="absolute bottom-4 right-4">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowPriceModal(true);
+              }}
+              className="bg-green-600 text-white px-3 py-1.5 rounded-lg hover:bg-green-700 transition-all duration-200 transform hover:scale-105 flex items-center space-x-1 shadow-md hover:shadow-lg text-sm font-medium"
+              title="Change Price"
+            >
+              <IndianRupee className="w-3 h-3" />
+              <span>Change</span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Price Update Modal */}

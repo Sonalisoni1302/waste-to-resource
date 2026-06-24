@@ -10,7 +10,7 @@ require('dotenv').config();
 // Import routes
 const authRoutes = require('./routes/auth');
 const listingRoutes = require('./routes/simpleListings');
-const transactionRoutes = require('./routes/transactions');
+// const transactionRoutes = require('./routes/transactions');
 const adminRoutes = require('./routes/admin');
 const dashboardRoutes = require('./routes/dashboard');
 const sellerRoutes = require('./routes/seller');

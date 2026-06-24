@@ -1,5 +1,5 @@
 const express = require('express');
-const { protect, authorize } = require('../middleware/simpleAuth');
+const { protect, authorize } = require('../middleware/auth');
 const router = express.Router();
 
 console.log('🔍 Buyer routes loaded');

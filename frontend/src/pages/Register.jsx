@@ -3,32 +3,34 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-
+ 
 const Register = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     password: '',
     confirmPassword: '',
-    role: 'buyer'
+    role: 'buyer',
+    location: '',
+    phone: ''
   });
   const [isLoading, setIsLoading] = useState(false);
-
+ 
   const { register, isAuthenticated, error, clearError } = useAuth();
   const navigate = useNavigate();
-
+ 
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
       navigate('/', { replace: true });
     }
   }, [isAuthenticated]); // Remove navigate dependency
-
+ 
   // Clear errors on component mount
   useEffect(() => {
     clearError();
   }, []);
-
+ 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({
@@ -36,29 +38,22 @@ const Register = () => {
       [name]: value
     }));
   };
-
+ 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('🔥 Form submitted!');
     
-    console.log('📝 Frontend registration data:', formData);
     
     if (formData.password !== formData.confirmPassword) {
-      console.log('❌ Passwords do not match');
       alert('Passwords do not match');
       return;
     }
-
-    console.log('✅ Form validation passed');
+ 
     setIsLoading(true);
-
+ 
     try {
-      console.log('🚀 Sending registration request...');
       const result = await register(formData);
-      console.log('✅ Registration response:', result);
       
       if (result.success) {
-        console.log('🎉 Registration successful, redirecting...');
         // Redirect based on user role
         if (result.user.role === 'seller') {
           navigate('/seller-dashboard', { replace: true });
@@ -68,7 +63,6 @@ const Register = () => {
           navigate('/', { replace: true });
         }
       } else {
-        console.log('❌ Registration failed:', result.error);
       }
     } catch (error) {
       console.error('❌ Registration error:', error);
@@ -76,7 +70,7 @@ const Register = () => {
       setIsLoading(false);
     }
   };
-
+ 
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
@@ -126,7 +120,7 @@ const Register = () => {
                   placeholder="Enter your full name"
                 />
               </div>
-
+ 
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-gray-700">
                   Email address
@@ -142,7 +136,7 @@ const Register = () => {
                   placeholder="Enter your email"
                 />
               </div>
-
+ 
               <div>
                 <label htmlFor="password" className="block text-sm font-medium text-gray-700">
                   Password
@@ -157,8 +151,11 @@ const Register = () => {
                   className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm"
                   placeholder="Create a password"
                 />
+                <p className="mt-1 text-xs text-gray-500">
+                  At least 6 characters, with one uppercase letter, one lowercase letter, and one number.
+                </p>
               </div>
-
+ 
               <div>
                 <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700">
                   Confirm Password
@@ -174,7 +171,40 @@ const Register = () => {
                   placeholder="Confirm your password"
                 />
               </div>
-
+ 
+              <div>
+                <label htmlFor="location" className="block text-sm font-medium text-gray-700">
+                  Location
+                </label>
+                <input
+                  id="location"
+                  name="location"
+                  type="text"
+                  required
+                  minLength={3}
+                  maxLength={100}
+                  value={formData.location}
+                  onChange={handleChange}
+                  className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm"
+                  placeholder="City, State"
+                />
+              </div>
+ 
+              <div>
+                <label htmlFor="phone" className="block text-sm font-medium text-gray-700">
+                  Phone <span className="text-gray-400">(optional)</span>
+                </label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm"
+                  placeholder="+1 555 000 0000"
+                />
+              </div>
+ 
               <div>
                 <label htmlFor="role" className="block text-sm font-medium text-gray-700">
                   I want to
@@ -191,12 +221,11 @@ const Register = () => {
                 </select>
               </div>
             </div>
-
+ 
             <div>
               <button
                 type="submit"
                 disabled={isLoading}
-                onClick={() => console.log('🔘 Button clicked!')}
                 className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
               >
                 {isLoading ? (
@@ -220,5 +249,5 @@ const Register = () => {
     </div>
   );
 };
-
+ 
 export default Register;

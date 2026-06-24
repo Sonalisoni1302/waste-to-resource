@@ -32,29 +32,29 @@ const upload = multer({
 });
 
 // Upload image to Cloudinary
-const uploadImage = async (file) => {
-  try {
-    const result = await cloudinary.uploader.upload_stream({
-      resource_type: 'image',
-      folder: 'waste2resource',
-      transformation: [
-        { width: 800, height: 600, crop: 'limit' },
-        { quality: 'auto' }
-      ]
-    });
+const { Readable } = require('stream');
 
-    return new Promise((resolve, reject) => {
-      file.stream.pipe(result);
-      result.on('finish', () => {
-        resolve(result.public_id);
-      });
-      result.on('error', (error) => {
-        reject(error);
-      });
-    });
-  } catch (error) {
-    throw error;
-  }
+const uploadImage = (file) => {
+  return new Promise((resolve, reject) => {
+    const uploadStream = cloudinary.uploader.upload_stream(
+      {
+        resource_type: 'image',
+        folder: 'waste2resource',
+        transformation: [
+          { width: 800, height: 600, crop: 'limit' },
+          { quality: 'auto' }
+        ]
+      },
+      (error, result) => {
+        if (error) {
+          return reject(error);
+        }
+        resolve(result.secure_url);
+      }
+    );
+
+    Readable.from(file.buffer).pipe(uploadStream);
+  });
 };
 
 // @route   GET /api/listings
@@ -287,8 +287,7 @@ router.post('/', protect, authorize('seller'), upload.single('image'), [
     // Upload image to Cloudinary
     let imageUrl;
     try {
-      const publicId = await uploadImage(req.file);
-      imageUrl = cloudinary.url(publicId);
+      imageUrl = await uploadImage(req.file);
     } catch (uploadError) {
       console.error('Image upload error:', uploadError);
       return res.status(500).json({
@@ -300,6 +299,7 @@ router.post('/', protect, authorize('seller'), upload.single('image'), [
     // Create listing
     const listing = await Listing.create({
       seller: req.user._id,
+      title,
       wasteType,
       weight: parseFloat(weight),
       price: parseFloat(price),

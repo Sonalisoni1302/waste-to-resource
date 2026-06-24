@@ -97,6 +97,17 @@ const authReducer = (state, action) => {
   }
 };
 
+// Extracts a human-readable message from an API error, preferring
+// field-level validation messages (e.g. "Password must contain...") over the
+// generic "Validation failed" wrapper message.
+const getErrorMessage = (error, fallback) => {
+  const data = error.response?.data;
+  if (data?.errors?.length) {
+    return data.errors.map((e) => e.message).join(' ');
+  }
+  return data?.message || fallback;
+};
+
 // Create context
 const AuthContext = createContext();
 
@@ -117,11 +128,9 @@ export const AuthProvider = ({ children }) => {
 
   // Load user from token
   const loadUser = useCallback(async () => {
-    console.log('🔐 loadUser called');
     const token = localStorage.getItem('token');
     
     if (!token) {
-      console.log('🔐 No token found, setting loading to false');
       dispatch({ type: AUTH_ACTIONS.LOAD_USER_FAILURE, payload: 'No token found' });
       return;
     }
@@ -130,13 +139,10 @@ export const AuthProvider = ({ children }) => {
     dispatch({ type: AUTH_ACTIONS.LOAD_USER_START });
 
     try {
-      console.log('🔐 Making API call to /auth/me');
       const response = await api.get('/auth/me');
-      console.log('🔐 User data received:', response.data);
       dispatch({ type: AUTH_ACTIONS.LOAD_USER_SUCCESS, payload: response.data.user });
     } catch (error) {
-      console.error('🔐 Load user error:', error);
-      dispatch({ type: AUTH_ACTIONS.LOAD_USER_FAILURE, payload: error.response?.data?.message || 'Failed to load user' });
+      dispatch({ type: AUTH_ACTIONS.LOAD_USER_FAILURE, payload: getErrorMessage(error, 'Failed to load user') });
       setAuthToken(null);
     }
   }, []);
@@ -154,7 +160,7 @@ export const AuthProvider = ({ children }) => {
       
       return { success: true, user };
     } catch (error) {
-      const message = error.response?.data?.message || 'Login failed';
+      const message = getErrorMessage(error, 'Login failed');
       dispatch({ type: AUTH_ACTIONS.LOGIN_FAILURE, payload: message });
       return { success: false, error: message };
     }
@@ -162,23 +168,21 @@ export const AuthProvider = ({ children }) => {
 
   // Register user
   const register = async (userData) => {
-    console.log('🔐 AuthContext register called with:', userData);
     dispatch({ type: AUTH_ACTIONS.REGISTER_START });
 
+    // Backend doesn't have/want a confirmPassword field - strip it before sending
+    const { confirmPassword, ...payload } = userData;
+
     try {
-      console.log('📡 Making API request to register...');
-      const response = await api.post('/auth/register', userData);
-      console.log('📡 API response:', response.data);
+      const response = await api.post('/auth/register', payload);
       const { token, user } = response.data;
       
       setAuthToken(token);
       dispatch({ type: AUTH_ACTIONS.REGISTER_SUCCESS, payload: { token, user } });
       
-      console.log('✅ Registration successful in AuthContext');
       return { success: true, user };
     } catch (error) {
-      console.error('❌ AuthContext register error:', error);
-      const message = error.response?.data?.message || 'Registration failed';
+      const message = getErrorMessage(error, 'Registration failed');
       dispatch({ type: AUTH_ACTIONS.REGISTER_FAILURE, payload: message });
       return { success: false, error: message };
     }
@@ -221,7 +225,6 @@ export const AuthProvider = ({ children }) => {
 
   // Clear error
   const clearError = useCallback(() => {
-    console.log('🔐 clearError called');
     dispatch({ type: AUTH_ACTIONS.CLEAR_ERROR });
   }, []);
 
@@ -247,7 +250,6 @@ export const AuthProvider = ({ children }) => {
 
   // Initialize on mount
   useEffect(() => {
-    console.log('🔐 AuthContext mounted, calling loadUser');
     loadUser();
   }, []); // Remove loadUser dependency to prevent infinite loop
 
