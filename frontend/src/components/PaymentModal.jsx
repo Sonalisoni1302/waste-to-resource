@@ -87,63 +87,65 @@ const PaymentModal = ({ isOpen, onClose, orderData, onPaymentSuccess }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold text-gray-900">Complete Payment</h2>
+    <div className="fixed inset-0 bg-ink/30 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-2xl border border-ink/10 p-6 max-w-md w-full max-h-[90vh] overflow-y-auto">
+        <div className="flex items-center justify-between mb-5">
+          <h2 className="font-display text-xl font-bold text-ink">Complete Payment</h2>
           <button
             onClick={handleClose}
-            className="text-gray-400 hover:text-gray-600"
+            className="text-ink-soft hover:text-ink transition-colors"
           >
-            <X className="w-6 h-6" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Order Summary */}
-        <div className="mb-6 p-4 bg-gray-50 rounded-lg">
-          <h3 className="font-semibold text-gray-900 mb-2">Order Summary</h3>
+        <div className="mb-6 p-4 bg-paper rounded-lg border border-ink/10">
+          <h3 className="font-mono text-xs font-semibold text-ink-soft uppercase tracking-wide mb-3">Order Summary</h3>
           <div className="space-y-2">
-            <div className="flex justify-between">
-              <span className="text-gray-600">Listing:</span>
-              <span className="font-medium">{orderData.listingTitle}</span>
+            <div className="flex justify-between text-sm">
+              <span className="text-ink-soft">Listing</span>
+              <span className="font-medium text-ink">{orderData.listingTitle}</span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-gray-600">Quantity:</span>
-              <span className="font-medium">{orderData.quantity}</span>
+            <div className="flex justify-between text-sm">
+              <span className="text-ink-soft">Quantity</span>
+              <span className="font-medium text-ink">{orderData.quantity}</span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-gray-600">Unit Price:</span>
-              <span className="font-medium">₹{orderData.unitPrice}</span>
+            <div className="flex justify-between text-sm">
+              <span className="text-ink-soft">Unit Price</span>
+              <span className="font-medium text-ink">₹{orderData.unitPrice}</span>
             </div>
-            <div className="flex justify-between text-lg font-bold text-green-600">
-              <span>Total Amount:</span>
-              <span>₹{orderData.totalAmount}</span>
+            <div className="flex justify-between pt-2 mt-2 border-t border-ink/10">
+              <span className="font-semibold text-ink">Total Amount</span>
+              <span className="font-display text-lg font-bold text-primary-600">₹{orderData.totalAmount}</span>
             </div>
           </div>
         </div>
 
         {success ? (
           <div className="text-center py-8">
-            <CheckCircle className="w-16 h-16 text-green-600 mx-auto mb-4" />
-            <h3 className="text-xl font-bold text-green-600 mb-2">Payment Successful!</h3>
-            <p className="text-gray-600">Your order has been confirmed. You will receive a confirmation email shortly.</p>
+            <div className="mx-auto w-14 h-14 rounded-full bg-primary-50 text-primary-600 flex items-center justify-center mb-4">
+              <CheckCircle className="w-7 h-7" />
+            </div>
+            <h3 className="font-display text-xl font-bold text-ink mb-2">Payment Successful!</h3>
+            <p className="text-sm text-ink-soft">Your order has been confirmed. You will receive a confirmation email shortly.</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Card Element */}
-            <div className="p-4 border border-gray-300 rounded-lg">
-              <div className="flex items-center mb-3">
-                <CreditCard className="w-5 h-5 text-gray-600 mr-2" />
-                <label className="text-sm font-medium text-gray-700">Card Details</label>
+            <div className="p-4 border border-ink/15 rounded-lg bg-paper">
+              <div className="flex items-center gap-2 mb-3">
+                <CreditCard className="w-4 h-4 text-ink-soft" />
+                <label className="text-sm font-medium text-ink">Card Details</label>
               </div>
               <CardElement
                 options={{
                   style: {
                     base: {
                       fontSize: '16px',
-                      color: '#424770',
+                      color: '#22281F',
                       '::placeholder': {
-                        color: '#aab7c4',
+                        color: '#5B6255',
                       },
                     },
                   },
@@ -155,7 +157,7 @@ const PaymentModal = ({ isOpen, onClose, orderData, onPaymentSuccess }) => {
 
             {/* Error Display */}
             {error && (
-              <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+              <div className="bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3 rounded-lg">
                 {error}
               </div>
             )}
@@ -164,27 +166,25 @@ const PaymentModal = ({ isOpen, onClose, orderData, onPaymentSuccess }) => {
             <button
               type="submit"
               disabled={processing || !stripe}
-              className="w-full bg-green-600 text-white py-3 px-4 rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+              className="w-full flex items-center justify-center gap-2 bg-rust-500 text-white py-3 px-4 rounded-lg text-sm font-semibold hover:bg-rust-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {processing ? (
-                <div className="flex items-center">
-                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                <>
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
                   Processing...
-                </div>
+                </>
               ) : (
-                <div className="flex items-center">
-                  <Lock className="w-4 h-4 mr-2" />
+                <>
+                  <Lock className="w-4 h-4" />
                   Pay ₹{orderData.totalAmount}
-                </div>
+                </>
               )}
             </button>
 
             {/* Security Notice */}
-            <div className="text-center text-xs text-gray-500 mt-4">
-              <div className="flex items-center justify-center">
-                <Lock className="w-3 h-3 mr-1" />
-                Your payment information is secure and encrypted
-              </div>
+            <div className="flex items-center justify-center gap-1.5 font-mono text-xs text-ink-soft pt-1">
+              <Lock className="w-3 h-3" />
+              Your payment information is secure and encrypted
             </div>
           </form>
         )}

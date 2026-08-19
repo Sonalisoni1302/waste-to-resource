@@ -73,20 +73,20 @@ const RequestButton = ({ listingId, listingTitle, sellerId, className = '' }) =>
       <button
         onClick={handleOpenModal}
         disabled={isRequested}
-        className={`inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-all duration-200 ${
-          isRequested 
-            ? 'bg-gray-400 hover:bg-gray-400 cursor-not-allowed' 
-            : 'hover:shadow-lg transform hover:scale-105'
+        className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors duration-200 ${
+          isRequested
+            ? 'bg-green-20-soft text-ink-soft cursor-not-allowed'
+            : 'bg-green-700 text-white hover:bg-green-700'
         } ${className}`}
       >
         {isRequested ? (
           <>
-            <Send className="w-4 h-4 mr-2" />
+            <Send className="w-4 h-4" />
             Request Sent
           </>
         ) : (
           <>
-            <MessageSquare className="w-4 h-4 mr-2" />
+            <MessageSquare className="w-4 h-4" />
             Request to Buy
           </>
         )}
@@ -97,57 +97,57 @@ const RequestButton = ({ listingId, listingTitle, sellerId, className = '' }) =>
         <div className="fixed inset-0 z-50 overflow-y-auto">
           <div className="flex items-center justify-center min-h-screen px-4">
             {/* Backdrop */}
-            <div 
-              className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+            <div
+              className="fixed inset-0 bg-ink/30"
               onClick={handleCloseModal}
             ></div>
 
             {/* Modal */}
-            <div className="relative bg-white rounded-lg max-w-md w-full p-6 shadow-xl">
+            <div className="relative bg-white rounded-2xl border border-ink/10 max-w-md w-full p-6">
               {/* Header */}
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-gray-900">
-                  Request to Buy
+              <div className="flex items-center justify-between mb-5">
+                <h3 className="font-display text-lg font-bold text-ink">
+                  Request to buy
                 </h3>
                 <button
                   onClick={handleCloseModal}
-                  className="text-gray-400 hover:text-gray-600 transition-colors"
+                  className="text-ink-soft hover:text-ink transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Listing Info */}
-              <div className="mb-4 p-3 bg-gray-50 rounded-lg">
-                <p className="text-sm font-medium text-gray-900">{listingTitle}</p>
-                <p className="text-xs text-gray-500">Request ID: {listingId}</p>
+              <div className="mb-5 p-3.5 bg-green-20 rounded-lg border border-ink/10">
+                <p className="text-sm font-semibold text-ink">{listingTitle}</p>
+                <p className="font-mono text-xs text-ink-soft mt-1">id: {listingId}</p>
               </div>
 
               {/* Form */}
               <form onSubmit={handleSubmit}>
                 {/* Message Input */}
                 <div className="mb-4">
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                    Message (Optional)
+                  <label htmlFor="message" className="block text-sm font-medium text-ink mb-1.5">
+                    Message <span className="text-ink-soft font-normal">(optional)</span>
                   </label>
                   <textarea
                     id="message"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Add a message to the seller (e.g., questions about the product, delivery preferences, etc.)"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none"
+                    className="w-full px-4 py-3 text-sm border border-ink/15 rounded-lg bg-green-20 placeholder-ink-soft text-ink focus:outline-none focus:ring-2 focus:ring-primary-400 resize-none"
                     rows="4"
                     maxLength="500"
                   />
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="font-mono text-xs text-ink-soft mt-1.5">
                     {message.length}/500 characters
                   </p>
                 </div>
 
                 {/* Error Message */}
                 {error && (
-                  <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-md">
-                    <p className="text-sm text-red-600">{error}</p>
+                  <div className="mb-4 bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3 rounded-lg">
+                    {error}
                   </div>
                 )}
 
@@ -157,23 +157,23 @@ const RequestButton = ({ listingId, listingTitle, sellerId, className = '' }) =>
                     type="button"
                     onClick={handleCloseModal}
                     disabled={isLoading}
-                    className="flex-1 px-4 py-2 text-gray-700 bg-gray-100 border border-gray-300 rounded-md hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-500 transition-colors disabled:opacity-50"
+                    className="flex-1 px-4 py-2.5 text-sm font-semibold text-ink bg-green-20 border border-ink/15 rounded-lg hover:bg-green-20-soft transition-colors disabled:opacity-50"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="flex-1 px-4 py-2 text-white bg-green-600 border border-transparent rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors disabled:opacity-50 flex items-center justify-center"
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-green-700 rounded-lg hover:bg-green-700 transition-colors disabled:opacity-50"
                   >
                     {isLoading ? (
                       <>
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        <Loader2 className="w-4 h-4 animate-spin" />
                         Sending...
                       </>
                     ) : (
                       <>
-                        <Send className="w-4 h-4 mr-2" />
+                        <Send className="w-4 h-4" />
                         Send Request
                       </>
                     )}

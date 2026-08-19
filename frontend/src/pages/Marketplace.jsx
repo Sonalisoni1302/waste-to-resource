@@ -130,10 +130,10 @@ const Marketplace = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-green-20 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading marketplace listings...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
+          <p className="text-ink-soft">Loading marketplace listings...</p>
         </div>
       </div>
     );
@@ -141,16 +141,16 @@ const Marketplace = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-green-20 flex items-center justify-center">
         <div className="text-center">
-          <Package className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-          <h2 className="text-xl font-semibold text-gray-900 mb-2">Unable to Load Listings</h2>
-          <p className="text-gray-600 mb-4">{error}</p>
+          <Package className="w-16 h-16 text-ink-soft mx-auto mb-4" />
+          <h2 className="text-xl font-semibold text-ink mb-2">Unable to Load Listings</h2>
+          <p className="text-ink-soft mb-4">{error}</p>
           <button
             onClick={fetchListings}
-            className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors"
+            className="bg-rust-500 text-white px-6 py-2.5 rounded-lg text-sm font-semibold hover:bg-rust-600 transition-colors"
           >
-            Try Again
+            Try again
           </button>
         </div>
       </div>
@@ -158,66 +158,49 @@ const Marketplace = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-green-20">
       <Navbar />
-      
+
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-green-600 to-blue-600 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-3xl md:text-4xl font-bold mb-4">
-              Waste Marketplace
-            </h1>
-            <p className="text-xl text-green-100">
-              Find and trade waste materials for a sustainable future
-            </p>
-          </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+        <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-primary-700 bg-primary-50 px-3 py-1.5 rounded-full mb-5">
+          <span className="w-1.5 h-1.5 rounded-full bg-primary-500 animate-pulse"></span>
+          marketplace
         </div>
+        <h1 className="font-display text-3xl md:text-4xl font-bold text-ink mb-3">
+          Materials looking for a second life
+        </h1>
+        <p className="text-ink-soft max-w-xl">
+          Browse what other sellers have listed and find the material you need, nearby.
+        </p>
       </div>
 
       {/* Search and Filter Section */}
-      <div className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+        <div className="bg-white border border-ink/10 rounded-2xl p-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
             {/* Search */}
-            <div className="md:col-span-2">
-              <div className="relative">
-                <input
-                  type="text"
-                  placeholder="Search by title, waste type, description, or location..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                />
-                <svg
-                  className="absolute left-3 top-2.5 h-5 w-5 text-gray-400"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                  />
-                </svg>
-              </div>
-            </div>
-
-            {/* Category Filter */}
-            <div>
-              <select
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+            <div className="md:col-span-2 relative">
+              <svg
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-soft"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
               >
-                {categories.map(category => (
-                  <option key={category.value} value={category.value}>
-                    {category.label}
-                  </option>
-                ))}
-              </select>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+              <input
+                type="text"
+                placeholder="Search by title, waste type, description, or location..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 text-sm border border-ink/15 rounded-lg bg-green-20 focus:outline-none focus:ring-2 focus:ring-primary-400"
+              />
             </div>
 
             {/* Sort */}
@@ -225,7 +208,7 @@ const Marketplace = () => {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                className="w-full px-3 py-2.5 text-sm border border-ink/15 rounded-lg bg-green-20 focus:outline-none focus:ring-2 focus:ring-primary-400"
               >
                 {sortOptions.map(option => (
                   <option key={option.value} value={option.value}>
@@ -236,25 +219,42 @@ const Marketplace = () => {
             </div>
           </div>
 
+          {/* Category Filter - pill chips */}
+          <div className="flex flex-wrap gap-2 mb-5">
+            {categories.map(category => (
+              <button
+                key={category.value}
+                onClick={() => setSelectedCategory(category.value)}
+                className={`px-3 py-1.5 rounded-full text-sm font-mono border transition-colors ${
+                  selectedCategory === category.value
+                    ? 'bg-primary-500 text-white border-primary-500'
+                    : 'bg-green-20 text-ink-soft border-ink/15 hover:border-primary-400'
+                }`}
+              >
+                {category.label.toLowerCase()}
+              </button>
+            ))}
+          </div>
+
           {/* Results Count */}
-          <div className="mt-4 text-sm text-gray-600">
-            Showing {filteredListings.length} of {listings.length} listings
+          <div className="font-mono text-xs text-ink-soft border-t border-ink/10 pt-4">
+            showing {filteredListings.length} of {listings.length} listings
           </div>
         </div>
       </div>
 
       {/* Listings Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         {filteredListings.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {filteredListings.map(listing => (
               <ListingCard key={listing._id} listing={listing} />
             ))}
           </div>
         ) : (
-          <div className="text-center py-12">
+          <div className="bg-white border border-ink/10 rounded-2xl text-center py-16">
             <svg
-              className="mx-auto h-12 w-12 text-gray-400"
+              className="mx-auto h-10 w-10 text-ink-soft"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -266,8 +266,8 @@ const Marketplace = () => {
                 d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
               />
             </svg>
-            <h3 className="mt-2 text-lg font-medium text-gray-900">No listings found</h3>
-            <p className="mt-1 text-gray-500">
+            <h3 className="mt-3 text-base font-semibold text-ink">No listings found</h3>
+            <p className="mt-1 text-sm text-ink-soft">
               Try adjusting your search or filter criteria
             </p>
           </div>

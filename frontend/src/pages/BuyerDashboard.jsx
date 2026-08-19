@@ -12,7 +12,6 @@ import {
   DollarSign,
   Search,
   LogOut,
-  Menu,
   X,
   Heart,
   History,
@@ -23,7 +22,6 @@ import {
 } from 'lucide-react';
 
 const BuyerDashboard = () => {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [dashboardData, setDashboardData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [activeSection, setActiveSection] = useState('dashboard');
@@ -158,7 +156,6 @@ const BuyerDashboard = () => {
 
   const handleSectionChange = (section) => {
     setActiveSection(section);
-    setSidebarOpen(false);
 
     // Fetch data based on section
     switch (section) {
@@ -239,239 +236,194 @@ const BuyerDashboard = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600"></div>
+      <div className="min-h-screen bg-green-20 flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
       </div>
     );
   }
 
   return (
     <>
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-green-20">
         <Navbar />
 
-        <div className="flex">
-          {/* Sidebar */}
-          <div className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 lg:h-auto h-screen overflow-y-auto`}>
-            {/* Mobile menu header */}
-            <div className="flex items-center justify-between h-16 px-4 border-b lg:hidden">
-              <h2 className="text-lg font-semibold text-gray-900">Menu</h2>
-              <button
-                onClick={() => setSidebarOpen(false)}
-                className="text-gray-500 hover:text-gray-700"
-              >
-                <X className="h-6 w-6" />
-              </button>
-            </div>
-
-            {/* Sidebar content */}
-            <div className="flex flex-col h-full lg:h-auto">
-              <div className="flex-1 px-4 py-6 space-y-2">
-                <button
-                  onClick={() => handleSectionChange('dashboard')}
-                  className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors ${activeSection === 'dashboard'
-                    ? 'bg-green-50 text-green-700'
-                    : 'text-gray-700 hover:bg-gray-100'
-                    }`}
-                >
-                  <ShoppingCart className="h-5 w-5" />
-                  <span className="font-medium">Dashboard</span>
-                </button>
-
-                <button
-                  onClick={() => navigate('/marketplace')}
-                  className="w-full flex items-center space-x-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
-                >
-                  <Search className="h-5 w-5" />
-                  <span>Browse Marketplace</span>
-                </button>
-
-                <button
-                  onClick={() => handleSectionChange('orders')}
-                  className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors ${activeSection === 'orders'
-                    ? 'bg-green-50 text-green-700'
-                    : 'text-gray-700 hover:bg-gray-100'
-                    }`}
-                >
-                  <Package className="h-5 w-5" />
-                  <span>Your Orders</span>
-                </button>
-
-                <button
-                  onClick={() => handleSectionChange('requests')}
-                  className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors ${activeSection === 'requests'
-                    ? 'bg-green-50 text-green-700'
-                    : 'text-gray-700 hover:bg-gray-100'
-                    }`}
-                >
-                  <MessageSquare className="h-5 w-5" />
-                  <span>Your Requests</span>
-                </button>
-
-                <button
-                  onClick={() => handleSectionChange('chats')}
-                  className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors ${activeSection === 'chats'
-                    ? 'bg-green-50 text-green-700'
-                    : 'text-gray-700 hover:bg-gray-100'
-                    }`}
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  <span>My Chats</span>
-                </button>
-
-                <button
-                  onClick={() => handleSectionChange('history')}
-                  className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors ${activeSection === 'history'
-                    ? 'bg-green-50 text-green-700'
-                    : 'text-gray-700 hover:bg-gray-100'
-                    }`}
-                >
-                  <History className="h-5 w-5" />
-                  <span>Purchase History</span>
-                </button>
-
-                <button
-                  onClick={() => handleSectionChange('saved')}
-                  className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors ${activeSection === 'saved'
-                    ? 'bg-green-50 text-green-700'
-                    : 'text-gray-700 hover:bg-gray-100'
-                    }`}
-                >
-                  <Heart className="h-5 w-5" />
-                  <span>Saved Listings</span>
-                </button>
-
-                <button
-                  onClick={() => handleSectionChange('profile')}
-                  className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors ${activeSection === 'profile'
-                    ? 'bg-green-50 text-green-700'
-                    : 'text-gray-700 hover:bg-gray-100'
-                    }`}
-                >
-                  <UserIcon className="h-5 w-5" />
-                  <span>Profile</span>
-                </button>
+        {/* Page header */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+          <div className="flex items-start justify-between flex-wrap gap-4 mb-6">
+            <div>
+              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-primary-700 bg-primary-50 px-3 py-1.5 rounded-full mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-primary-500 animate-pulse"></span>
+                your dashboard
               </div>
-
-              <div className="px-4 py-6 border-t">
-                <button
-                  onClick={handleLogout}
-                  className="flex items-center space-x-3 px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors w-full"
-                >
-                  <LogOut className="h-5 w-5" />
-                  <span>Logout</span>
-                </button>
-              </div>
+              <h1 className="font-display text-3xl font-bold text-ink">
+                {dashboardData?.dashboard?.welcomeMessage || `Welcome back, ${user?.name || 'there'}!`}
+              </h1>
             </div>
+            <button
+              onClick={handleLogout}
+              className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+            >
+              <LogOut className="h-4 w-4" />
+              Logout
+            </button>
           </div>
 
-          {/* Main Content */}
-          <div className="flex-1 lg:ml-0">
-            {/* Mobile menu button */}
-            <div className="lg:hidden p-4">
-              <button
-                onClick={() => setSidebarOpen(true)}
-                className="text-gray-500 hover:text-gray-700"
-              >
-                <Menu className="h-6 w-6" />
-              </button>
-            </div>
-            
-            <div className="p-6">
+          {/* Tab navigation */}
+          <div className="flex gap-2 overflow-x-auto pb-4 -mx-1 px-1 border-b border-ink/10">
+            <button
+              onClick={() => handleSectionChange('dashboard')}
+              className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono transition-colors ${activeSection === 'dashboard'
+                ? 'bg-primary-500 text-white'
+                : 'bg-white text-ink-soft border border-ink/15 hover:border-primary-400'
+                }`}
+            >
+              <ShoppingCart className="h-4 w-4" />
+              dashboard
+            </button>
+
+            <button
+              onClick={() => navigate('/marketplace')}
+              className="flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono bg-white text-ink-soft border border-ink/15 hover:border-primary-400 transition-colors"
+            >
+              <Search className="h-4 w-4" />
+              browse marketplace
+            </button>
+
+            <button
+              onClick={() => handleSectionChange('orders')}
+              className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono transition-colors ${activeSection === 'orders'
+                ? 'bg-primary-500 text-white'
+                : 'bg-white text-ink-soft border border-ink/15 hover:border-primary-400'
+                }`}
+            >
+              <Package className="h-4 w-4" />
+              your orders
+            </button>
+
+            <button
+              onClick={() => handleSectionChange('requests')}
+              className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono transition-colors ${activeSection === 'requests'
+                ? 'bg-primary-500 text-white'
+                : 'bg-white text-ink-soft border border-ink/15 hover:border-primary-400'
+                }`}
+            >
+              <MessageSquare className="h-4 w-4" />
+              your requests
+            </button>
+
+            <button
+              onClick={() => handleSectionChange('chats')}
+              className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono transition-colors ${activeSection === 'chats'
+                ? 'bg-primary-500 text-white'
+                : 'bg-white text-ink-soft border border-ink/15 hover:border-primary-400'
+                }`}
+            >
+              <MessageCircle className="h-4 w-4" />
+              my chats
+            </button>
+
+            <button
+              onClick={() => handleSectionChange('history')}
+              className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono transition-colors ${activeSection === 'history'
+                ? 'bg-primary-500 text-white'
+                : 'bg-white text-ink-soft border border-ink/15 hover:border-primary-400'
+                }`}
+            >
+              <History className="h-4 w-4" />
+              purchase history
+            </button>
+
+            <button
+              onClick={() => handleSectionChange('saved')}
+              className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono transition-colors ${activeSection === 'saved'
+                ? 'bg-primary-500 text-white'
+                : 'bg-white text-ink-soft border border-ink/15 hover:border-primary-400'
+                }`}
+            >
+              <Heart className="h-4 w-4" />
+              saved listings
+            </button>
+
+            <button
+              onClick={() => handleSectionChange('profile')}
+              className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono transition-colors ${activeSection === 'profile'
+                ? 'bg-primary-500 text-white'
+                : 'bg-white text-ink-soft border border-ink/15 hover:border-primary-400'
+                }`}
+            >
+              <UserIcon className="h-4 w-4" />
+              profile
+            </button>
+          </div>
+        </div>
+
+        {/* Main Content */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
               {/* Render different sections based on activeSection */}
               {activeSection === 'dashboard' && (
             <>
               {/* Welcome Section */}
-              <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">
-                  {dashboardData?.dashboard?.welcomeMessage || 'Welcome back!'}
-                </h1>
-                <p className="text-gray-600">
-                  Browse waste materials and manage your purchase orders
-                </p>
-              </div>
+              <p className="text-ink-soft mb-8">
+                Browse waste materials and manage your purchase orders
+              </p>
 
               {/* Stats Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <div className="bg-white rounded-lg shadow p-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                <div className="bg-white rounded-2xl border border-ink/10 p-6">
                   <div className="flex items-center">
-                    <div className="flex-shrink-0 bg-blue-100 rounded-lg p-3">
-                      <ShoppingCart className="h-6 w-6 text-blue-600" />
+                    <div className="flex-shrink-0 bg-primary-50 rounded-lg p-3">
+                      <ShoppingCart className="h-6 w-6 text-primary-600" />
                     </div>
                     <div className="ml-4">
-                      <p className="text-sm font-medium text-gray-600">Total Purchases</p>
-                      <p className="text-2xl font-bold text-gray-900">
+                      <p className="font-mono text-xs font-semibold text-ink-soft uppercase tracking-wide">Total Purchases</p>
+                      <p className="font-display text-2xl font-bold text-ink">
                         {dashboardData?.dashboard?.stats?.totalPurchases || 0}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-white rounded-lg shadow p-6">
+                <div className="bg-white rounded-2xl border border-ink/10 p-6">
                   <div className="flex items-center">
-                    <div className="flex-shrink-0 bg-green-100 rounded-lg p-3">
-                      <Package className="h-6 w-6 text-green-600" />
+                    <div className="flex-shrink-0 bg-primary-50 rounded-lg p-3">
+                      <Package className="h-6 w-6 text-primary-600" />
                     </div>
                     <div className="ml-4">
-                      <p className="text-sm font-medium text-gray-600">Active Orders</p>
-                      <p className="text-2xl font-bold text-gray-900">
+                      <p className="font-mono text-xs font-semibold text-ink-soft uppercase tracking-wide">Active Orders</p>
+                      <p className="font-display text-2xl font-bold text-ink">
                         {dashboardData?.dashboard?.stats?.activeOrders || 0}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-white rounded-lg shadow p-6">
+                <div className="bg-white rounded-2xl border border-ink/10 p-6">
                   <div className="flex items-center">
-                    <div className="flex-shrink-0 bg-purple-100 rounded-lg p-3">
-                      <History className="h-6 w-6 text-purple-600" />
+                    <div className="flex-shrink-0 bg-slate-tint rounded-lg p-3">
+                      <History className="h-6 w-6 text-slate" />
                     </div>
                     <div className="ml-4">
-                      <p className="text-sm font-medium text-gray-600">Completed Orders</p>
-                      <p className="text-2xl font-bold text-gray-900">
+                      <p className="font-mono text-xs font-semibold text-ink-soft uppercase tracking-wide">Completed Orders</p>
+                      <p className="font-display text-2xl font-bold text-ink">
                         {dashboardData?.dashboard?.stats?.completedOrders || 0}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-white rounded-lg shadow p-6">
+                <div className="bg-white rounded-2xl border border-ink/10 p-6">
                   <div className="flex items-center">
-                    <div className="flex-shrink-0 bg-yellow-100 rounded-lg p-3">
-                      <DollarSign className="h-6 w-6 text-yellow-600" />
+                    <div className="flex-shrink-0 bg-mustard-tint rounded-lg p-3">
+                      <DollarSign className="h-6 w-6 text-mustard-text" />
                     </div>
                     <div className="ml-4">
-                      <p className="text-sm font-medium text-gray-600">Total Spent</p>
-                      <p className="text-2xl font-bold text-gray-900">
+                      <p className="font-mono text-xs font-semibold text-ink-soft uppercase tracking-wide">Total Spent</p>
+                      <p className="font-display text-2xl font-bold text-ink">
                         ₹{dashboardData?.dashboard?.stats?.totalSpent || 0}
                       </p>
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {/* Quick Actions */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {dashboardData?.dashboard?.sections?.map((section, index) => (
-                  <div key={index} className="bg-white rounded-lg shadow p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      {section.title}
-                    </h3>
-                    <p className="text-gray-600 mb-4">
-                      {section.description}
-                    </p>
-                    <button
-                      onClick={() => {
-                        if (section.action === 'Browse') navigate('/marketplace');
-                        else if (section.action === 'View Orders') handleSectionChange('orders');
-                        else if (section.action === 'View Saved') handleSectionChange('saved');
-                      }}
-                      className="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors"
-                    >
-                      {section.action}
-                    </button>
-                  </div>
-                ))}
               </div>
             </>
           )}
@@ -479,42 +431,42 @@ const BuyerDashboard = () => {
           {activeSection === 'orders' && (
             <>
               <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">Your Orders</h1>
-                <p className="text-gray-600">Track your current orders, view product details, and manage payments</p>
+                <h1 className="font-display text-3xl font-bold text-ink mb-2">Your Orders</h1>
+                <p className="text-ink-soft">Track your current orders, view product details, and manage payments</p>
               </div>
 
-              <div className="bg-white rounded-lg shadow overflow-hidden">
-                <div className="px-6 py-4 border-b border-gray-200">
-                  <h2 className="text-lg font-semibold text-gray-900">Active Orders</h2>
+              <div className="bg-white rounded-2xl border border-ink/10 overflow-hidden">
+                <div className="px-6 py-4 border-b border-ink/10">
+                  <h2 className="text-lg font-semibold text-ink">Active Orders</h2>
                 </div>
-                <div className="divide-y divide-gray-200">
+                <div className="divide-y divide-ink/10">
                   {requests.length === 0 ? (
                     <div className="text-center py-12">
-                      <ShoppingCart className="mx-auto h-12 w-12 text-gray-400" />
-                      <h3 className="mt-2 text-sm font-medium text-gray-900">No orders yet</h3>
-                      <p className="mt-1 text-sm text-gray-500">When you send requests, they will appear here</p>
+                      <ShoppingCart className="mx-auto h-12 w-12 text-ink-soft" />
+                      <h3 className="mt-2 text-sm font-medium text-ink">No orders yet</h3>
+                      <p className="mt-1 text-sm text-ink-soft">When you send requests, they will appear here</p>
                     </div>
                   ) : (
                     requests.map((request) => (
-                      <div key={request._id} className="bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-100">
+                      <div key={request._id} className="bg-white rounded-2xl border border-ink/10 hover:border-primary-300 transition-all duration-300 overflow-hidden border border-ink/10">
                         <div className="flex flex-col lg:flex-row">
                           {/* Left Side - Request Details */}
                           <div className="flex-1 p-4">
                             {/* Header Section */}
                             <div className="flex items-start justify-between mb-4">
                               <div className="flex items-center space-x-3">
-                                <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                                <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-purple-600 rounded-full flex items-center justify-center">
                                   <UserIcon className="w-5 h-5 text-white" />
                                 </div>
                                 <div>
-                                  <h3 className="text-lg font-bold text-gray-900">{request.listing?.title}</h3>
-                                  <p className="text-xs text-gray-500">Seller: {request.seller?.name}</p>
-                                  <p className="text-xs text-gray-500">{request.seller?.email}</p>
+                                  <h3 className="text-lg font-bold text-ink">{request.listing?.title}</h3>
+                                  <p className="text-xs text-ink-soft">Seller: {request.seller?.name}</p>
+                                  <p className="text-xs text-ink-soft">{request.seller?.email}</p>
                                 </div>
                               </div>
                               <div className="text-right">
                                 <span className={`inline-flex px-3 py-1 text-xs font-semibold rounded-full ${request.status === 'pending' ? 'bg-amber-100 text-amber-800 border border-amber-200' :
-                                  request.status === 'accepted' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' :
+                                  request.status === 'accepted' ? 'bg-primary-100 text-primary-800 border border-primary-200' :
                                     'bg-rose-100 text-rose-800 border border-rose-200'
                                   }`}>
                                   {request.status === 'pending' ? '⏳ Pending' :
@@ -531,27 +483,27 @@ const BuyerDashboard = () => {
                                   <img
                                     src={request.listing.imageUrl}
                                     alt={request.listing.title}
-                                    className="w-16 h-16 object-cover rounded-lg border border-gray-200"
+                                    className="w-16 h-16 object-cover rounded-lg border border-ink/10"
                                   />
                                 )}
                                 <div className="flex-1">
-                                  <h4 className="font-semibold text-gray-900">{request.listing?.title}</h4>
-                                  <p className="text-sm text-gray-600">{request.listing?.description}</p>
+                                  <h4 className="font-semibold text-ink">{request.listing?.title}</h4>
+                                  <p className="text-sm text-ink-soft">{request.listing?.description}</p>
                                   <div className="flex items-center space-x-4 mt-2">
-                                    <span className="text-sm font-medium text-gray-900">Type: {request.listing?.wasteType}</span>
+                                    <span className="text-sm font-medium text-ink">Type: {request.listing?.wasteType}</span>
                                     <div className="flex items-center space-x-2">
                                       {request.negotiatedPrice ? (
                                         <>
-                                          <span className="text-sm font-medium text-green-600">
-                                            Price: <span className="line-through text-gray-400">${request.listing?.price}</span> 
-                                            <span className="text-green-600 font-semibold">${request.negotiatedPrice}</span>
+                                          <span className="text-sm font-medium text-primary-600">
+                                            Price: <span className="line-through text-ink-soft">${request.listing?.price}</span> 
+                                            <span className="text-primary-600 font-semibold">${request.negotiatedPrice}</span>
                                           </span>
-                                          <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">
+                                          <span className="bg-primary-100 text-primary-800 text-xs px-2 py-1 rounded-full">
                                             Negotiated
                                           </span>
                                         </>
                                       ) : (
-                                        <span className="text-sm font-medium text-green-600">Price: ${request.listing?.price}</span>
+                                        <span className="text-sm font-medium text-primary-600">Price: ${request.listing?.price}</span>
                                       )}
                                     </div>
                                   </div>
@@ -560,9 +512,9 @@ const BuyerDashboard = () => {
 
                               {/* Seller Response */}
                               {request.responseMessage && (
-                                <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-                                  <span className="text-sm text-gray-900">Price</span>
-                                  <p className="text-sm text-gray-900">₹{request.offerPrice || request.listing?.price}</p>
+                                <div className="bg-primary-50 border border-primary-200 rounded-lg p-3">
+                                  <span className="text-sm text-ink">Price</span>
+                                  <p className="text-sm text-ink">₹{request.offerPrice || request.listing?.price}</p>
                                 </div>
                               )}
                             </div>
@@ -579,47 +531,47 @@ const BuyerDashboard = () => {
           {activeSection === 'requests' && (
             <>
               <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">Your Requests</h1>
-                <p className="text-gray-600">View your sent requests and seller responses</p>
+                <h1 className="font-display text-3xl font-bold text-ink mb-2">Your Requests</h1>
+                <p className="text-ink-soft">View your sent requests and seller responses</p>
               </div>
 
-              <div className="bg-white rounded-lg shadow overflow-hidden">
-                <div className="px-6 py-4 border-b border-gray-200">
-                  <h2 className="text-lg font-semibold text-gray-900">Sent Requests</h2>
+              <div className="bg-white rounded-2xl border border-ink/10 overflow-hidden">
+                <div className="px-6 py-4 border-b border-ink/10">
+                  <h2 className="text-lg font-semibold text-ink">Sent Requests</h2>
                 </div>
-                <div className="divide-y divide-gray-200">
+                <div className="divide-y divide-ink/10">
                   {requests.length === 0 ? (
                     <div className="text-center py-12">
-                      <MessageSquare className="mx-auto h-12 w-12 text-gray-400" />
-                      <h3 className="mt-2 text-sm font-medium text-gray-900">No requests yet</h3>
-                      <p className="mt-1 text-sm text-gray-500">When you send requests, they will appear here</p>
+                      <MessageSquare className="mx-auto h-12 w-12 text-ink-soft" />
+                      <h3 className="mt-2 text-sm font-medium text-ink">No requests yet</h3>
+                      <p className="mt-1 text-sm text-ink-soft">When you send requests, they will appear here</p>
                     </div>
                   ) : (
                     requests.map((request) => (
-                      <div key={request._id} className="p-6 hover:bg-gray-50 transition-colors">
+                      <div key={request._id} className="p-6 hover:bg-green-20 transition-colors">
                         <div className="flex items-start justify-between">
                           <div className="flex-1">
-                            <h3 className="text-lg font-semibold text-gray-900">{request.listing?.title}</h3>
+                            <h3 className="text-lg font-semibold text-ink">{request.listing?.title}</h3>
                             <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
                               <div>
-                                <p className="text-sm text-gray-500">Status</p>
+                                <p className="text-sm text-ink-soft">Status</p>
                                 <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${request.status === 'pending' ? 'bg-amber-100 text-amber-800' :
-                                  request.status === 'accepted' ? 'bg-green-100 text-green-800' :
+                                  request.status === 'accepted' ? 'bg-primary-100 text-primary-800' :
                                     'bg-red-100 text-red-800'
                                   }`}>
                                   {request.status || 'pending'}
                                 </span>
                               </div>
                               <div>
-                                <span className="text-sm font-medium text-gray-700">Price</span>
-                                <p className="text-sm text-gray-900">₹{request.offerPrice}</p>
+                                <span className="text-sm font-medium text-ink">Price</span>
+                                <p className="text-sm text-ink">₹{request.offerPrice}</p>
                               </div>
                               <div>
-                                <p className="text-sm text-gray-500">Seller</p>
+                                <p className="text-sm text-ink-soft">Seller</p>
                                 <p className="font-medium">{request.seller?.name}</p>
                               </div>
                               <div>
-                                <p className="text-sm text-gray-500">Date</p>
+                                <p className="text-sm text-ink-soft">Date</p>
                                 <p className="font-medium">{new Date(request.createdAt).toLocaleDateString()}</p>
                               </div>
                             </div>
@@ -629,7 +581,7 @@ const BuyerDashboard = () => {
                               <div className="mt-4">
                                 <button
                                   onClick={() => handleBuyNow(request)}
-                                  className="px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-transparent rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 flex items-center"
+                                  className="px-4 py-2 text-sm font-medium text-white bg-primary-600 border border-transparent rounded-md hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 flex items-center"
                                 >
                                   <ShoppingCart className="w-4 h-4 mr-2" />
                                   Buy Now
@@ -648,33 +600,33 @@ const BuyerDashboard = () => {
           {activeSection === 'history' && (
             <>
               <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">Purchase History</h1>
-                <p className="text-gray-600">View your completed purchases and spending analysis</p>
+                <h1 className="font-display text-3xl font-bold text-ink mb-2">Purchase History</h1>
+                <p className="text-ink-soft">View your completed purchases and spending analysis</p>
               </div>
 
               {/* Purchase Analytics Graph */}
-              <div className="bg-white rounded-lg shadow mb-8">
-                <div className="px-6 py-4 border-b border-gray-200">
+              <div className="bg-white rounded-2xl border border-ink/10 mb-8">
+                <div className="px-6 py-4 border-b border-ink/10">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-lg font-semibold text-gray-900">Purchase Analysis</h2>
-                    <LineChart className="h-5 w-5 text-gray-600" />
+                    <h2 className="text-lg font-semibold text-ink">Purchase Analysis</h2>
+                    <LineChart className="h-5 w-5 text-ink-soft" />
                   </div>
                 </div>
                 <div className="p-6">
                   <div className="mb-4">
-                    <h3 className="text-sm font-medium text-gray-700 mb-4">Monthly Spending Trend</h3>
+                    <h3 className="text-sm font-medium text-ink mb-4">Monthly Spending Trend</h3>
                     <div className="h-64 relative">
                       {/* Grid Lines */}
                       <div className="absolute inset-0 flex flex-col justify-between">
-                        <div className="border-b border-gray-200"></div>
-                        <div className="border-b border-gray-200"></div>
-                        <div className="border-b border-gray-200"></div>
-                        <div className="border-b border-gray-200"></div>
-                        <div className="border-b border-gray-200"></div>
+                        <div className="border-b border-ink/10"></div>
+                        <div className="border-b border-ink/10"></div>
+                        <div className="border-b border-ink/10"></div>
+                        <div className="border-b border-ink/10"></div>
+                        <div className="border-b border-ink/10"></div>
                       </div>
 
                       {/* Y-axis labels */}
-                      <div className="absolute left-0 top-0 h-full flex flex-col justify-between text-xs text-gray-600 -ml-8">
+                      <div className="absolute left-0 top-0 h-full flex flex-col justify-between text-xs text-ink-soft -ml-8">
                         {(() => {
                           const maxValue = Math.max(...purchaseAnalytics.map(d => d.totalAmount));
                           return [0, 25, 50, 75, 100].map(percent =>
@@ -742,7 +694,7 @@ const BuyerDashboard = () => {
                                 x={x}
                                 y={y - 10}
                                 textAnchor="middle"
-                                className="text-xs font-semibold fill-gray-700"
+                                className="text-xs font-semibold fill-ink"
                               >
                                 ${data.totalAmount}
                               </text>
@@ -752,7 +704,7 @@ const BuyerDashboard = () => {
                                 x={x}
                                 y={250}
                                 textAnchor="middle"
-                                className="text-xs fill-gray-600"
+                                className="text-xs fill-ink-soft"
                               >
                                 {data.monthName.split(' ')[0]}
                               </text>
@@ -762,7 +714,7 @@ const BuyerDashboard = () => {
                                 x={x}
                                 y={265}
                                 textAnchor="middle"
-                                className="text-xs fill-gray-500"
+                                className="text-xs fill-ink-soft"
                               >
                                 {data.count} orders
                               </text>
@@ -776,20 +728,20 @@ const BuyerDashboard = () => {
                   {/* Analytics Summary */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-6 border-t">
                     <div className="text-center">
-                      <p className="text-sm text-gray-600">Total Purchases</p>
-                      <p className="text-2xl font-bold text-gray-900">
+                      <p className="text-sm text-ink-soft">Total Purchases</p>
+                      <p className="text-2xl font-bold text-ink">
                         {purchaseHistory.length}
                       </p>
                     </div>
                     <div className="text-center">
-                      <p className="text-sm text-gray-600">Total Spent</p>
-                      <p className="text-2xl font-bold text-green-600">
+                      <p className="text-sm text-ink-soft">Total Spent</p>
+                      <p className="text-2xl font-bold text-primary-600">
                         ${purchaseHistory.reduce((sum, p) => sum + p.totalAmount, 0)}
                       </p>
                     </div>
                     <div className="text-center">
-                      <p className="text-sm text-gray-600">Average Order</p>
-                      <p className="text-2xl font-bold text-gray-900">
+                      <p className="text-sm text-ink-soft">Average Order</p>
+                      <p className="text-2xl font-bold text-ink">
                         ${purchaseHistory.length > 0 ?
                           Math.round(purchaseHistory.reduce((sum, p) => sum + p.totalAmount, 0) / purchaseHistory.length) :
                           0}
@@ -800,40 +752,40 @@ const BuyerDashboard = () => {
               </div>
 
               {/* Purchase History List */}
-              <div className="bg-white rounded-lg shadow overflow-hidden">
-                <div className="px-6 py-4 border-b border-gray-200">
-                  <h2 className="text-lg font-semibold text-gray-900">Completed Purchases</h2>
+              <div className="bg-white rounded-2xl border border-ink/10 overflow-hidden">
+                <div className="px-6 py-4 border-b border-ink/10">
+                  <h2 className="text-lg font-semibold text-ink">Completed Purchases</h2>
                 </div>
-                <div className="divide-y divide-gray-200">
+                <div className="divide-y divide-ink/10">
                   {purchaseHistory.length === 0 ? (
                     <div className="text-center py-12">
-                      <History className="mx-auto h-12 w-12 text-gray-400" />
-                      <h3 className="mt-2 text-sm font-medium text-gray-900">No purchase history yet</h3>
-                      <p className="mt-1 text-sm text-gray-500">Your completed purchases will appear here</p>
+                      <History className="mx-auto h-12 w-12 text-ink-soft" />
+                      <h3 className="mt-2 text-sm font-medium text-ink">No purchase history yet</h3>
+                      <p className="mt-1 text-sm text-ink-soft">Your completed purchases will appear here</p>
                     </div>
                   ) : (
                     purchaseHistory.map((purchase) => (
-                      <div key={purchase.id} className="p-6 hover:bg-gray-50 transition-colors">
+                      <div key={purchase.id} className="p-6 hover:bg-green-20 transition-colors">
                         <div className="flex items-start justify-between">
                           <div className="flex-1">
-                            <h3 className="text-lg font-medium text-gray-900">{purchase.listing?.title || purchase.listingTitle}</h3>
-                            <p className="text-sm text-gray-600">Seller: {purchase.sellerName}</p>
-                            <p className="text-sm text-gray-600">Purchase Date: {new Date(purchase.purchaseDate).toLocaleDateString()}</p>
+                            <h3 className="text-lg font-medium text-ink">{purchase.listing?.title || purchase.listingTitle}</h3>
+                            <p className="text-sm text-ink-soft">Seller: {purchase.sellerName}</p>
+                            <p className="text-sm text-ink-soft">Purchase Date: {new Date(purchase.purchaseDate).toLocaleDateString()}</p>
                             <div className="mt-2 grid grid-cols-2 md:grid-cols-4 gap-4">
                               <div>
-                                <p className="text-sm text-gray-500">Type</p>
+                                <p className="text-sm text-ink-soft">Type</p>
                                 <p className="font-medium">{purchase.listing?.wasteType}</p>
                               </div>
                               <div>
-                                <p className="text-sm text-gray-500">Quantity</p>
+                                <p className="text-sm text-ink-soft">Quantity</p>
                                 <p className="font-medium">{purchase.quantity} kg</p>
                               </div>
                               <div>
-                                <p className="text-sm text-gray-500">Unit Price</p>
+                                <p className="text-sm text-ink-soft">Unit Price</p>
                                 <p className="font-medium">${purchase.unitPrice}</p>
                               </div>
                               <div>
-                                <p className="text-sm text-gray-500">Payment</p>
+                                <p className="text-sm text-ink-soft">Payment</p>
                                 <p className="font-medium">{purchase.paymentMethod?.replace('_', ' ')}</p>
                               </div>
                             </div>
@@ -843,20 +795,20 @@ const BuyerDashboard = () => {
                               <img
                                 src={purchase.listing.imageUrl}
                                 alt={purchase.listing.title}
-                                className="w-20 h-20 object-cover rounded-lg border border-gray-200"
+                                className="w-20 h-20 object-cover rounded-lg border border-ink/10"
                               />
                             ) : (
-                              <div className="w-20 h-20 bg-gray-200 rounded-lg flex items-center justify-center">
-                                <Package className="w-8 h-8 text-gray-400" />
+                              <div className="w-20 h-20 bg-green-20-soft rounded-lg flex items-center justify-center">
+                                <Package className="w-8 h-8 text-ink-soft" />
                               </div>
                             )}
                             <div className="text-right">
-                              <p className="text-lg font-semibold text-gray-900">${purchase.totalAmount}</p>
+                              <p className="text-lg font-semibold text-ink">${purchase.totalAmount}</p>
                               <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
-                                purchase.status === 'delivered' ? 'bg-green-100 text-green-800' :
-                                purchase.status === 'shipped' ? 'bg-blue-100 text-blue-800' :
+                                purchase.status === 'delivered' ? 'bg-primary-100 text-primary-800' :
+                                purchase.status === 'shipped' ? 'bg-primary-100 text-primary-800' :
                                 purchase.status === 'processing' ? 'bg-yellow-100 text-yellow-800' :
-                                'bg-gray-100 text-gray-800'
+                                'bg-green-20-soft text-ink'
                               }`}>
                                 {purchase.status}
                               </span>
@@ -874,20 +826,20 @@ const BuyerDashboard = () => {
           {activeSection === 'chats' && (
             <>
               <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">My Chats</h1>
-                <p className="text-gray-600">View your conversations with sellers</p>
+                <h1 className="font-display text-3xl font-bold text-ink mb-2">My Chats</h1>
+                <p className="text-ink-soft">View your conversations with sellers</p>
               </div>
 
-              <div className="bg-white rounded-lg shadow overflow-hidden">
-                <div className="px-6 py-4 border-b border-gray-200">
-                  <h2 className="text-lg font-semibold text-gray-900">Active Conversations</h2>
+              <div className="bg-white rounded-2xl border border-ink/10 overflow-hidden">
+                <div className="px-6 py-4 border-b border-ink/10">
+                  <h2 className="text-lg font-semibold text-ink">Active Conversations</h2>
                 </div>
-                <div className="divide-y divide-gray-200">
+                <div className="divide-y divide-ink/10">
                   {chats.length === 0 ? (
                     <div className="text-center py-12">
-                      <MessageCircle className="mx-auto h-12 w-12 text-gray-400" />
-                      <h3 className="mt-2 text-sm font-medium text-gray-900">No chats yet</h3>
-                      <p className="mt-1 text-sm text-gray-500">When you send requests, chats will appear here</p>
+                      <MessageCircle className="mx-auto h-12 w-12 text-ink-soft" />
+                      <h3 className="mt-2 text-sm font-medium text-ink">No chats yet</h3>
+                      <p className="mt-1 text-sm text-ink-soft">When you send requests, chats will appear here</p>
                     </div>
                   ) : (
                     chats.map((chat) => (
@@ -906,48 +858,48 @@ const BuyerDashboard = () => {
           {activeSection === 'saved' && (
             <>
               <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">Saved Listings</h1>
-                <p className="text-gray-600">View your favorite waste material listings</p>
+                <h1 className="font-display text-3xl font-bold text-ink mb-2">Saved Listings</h1>
+                <p className="text-ink-soft">View your favorite waste material listings</p>
               </div>
 
-              <div className="bg-white rounded-lg shadow overflow-hidden">
-                <div className="px-6 py-4 border-b border-gray-200">
-                  <h2 className="text-lg font-semibold text-gray-900">Your Saved Items</h2>
+              <div className="bg-white rounded-2xl border border-ink/10 overflow-hidden">
+                <div className="px-6 py-4 border-b border-ink/10">
+                  <h2 className="text-lg font-semibold text-ink">Your Saved Items</h2>
                 </div>
-                <div className="divide-y divide-gray-200">
+                <div className="divide-y divide-ink/10">
                   {savedListingsLoading ? (
                     <div className="text-center py-12">
-                      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto"></div>
-                      <p className="mt-2 text-sm text-gray-600">Loading saved listings...</p>
+                      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto"></div>
+                      <p className="mt-2 text-sm text-ink-soft">Loading saved listings...</p>
                     </div>
                   ) : savedListings.length === 0 ? (
                     <div className="text-center py-12">
-                      <Heart className="mx-auto h-12 w-12 text-gray-400" />
-                      <h3 className="mt-2 text-sm font-medium text-gray-900">No saved listings yet</h3>
-                      <p className="mt-1 text-sm text-gray-500">Start exploring and save your favorite listings</p>
+                      <Heart className="mx-auto h-12 w-12 text-ink-soft" />
+                      <h3 className="mt-2 text-sm font-medium text-ink">No saved listings yet</h3>
+                      <p className="mt-1 text-sm text-ink-soft">Start exploring and save your favorite listings</p>
                     </div>
                   ) : (
                     savedListings.map((listing) => (
-                      <div key={listing._id} className="p-6 hover:bg-gray-50 transition-colors">
+                      <div key={listing._id} className="p-6 hover:bg-green-20 transition-colors">
                         <div className="flex items-start justify-between">
                           <div className="flex-1">
-                            <h3 className="text-lg font-semibold text-gray-900">{listing.title}</h3>
-                            <p className="text-sm text-gray-600 mt-1">Seller: {listing.seller?.name}</p>
+                            <h3 className="text-lg font-semibold text-ink">{listing.title}</h3>
+                            <p className="text-sm text-ink-soft mt-1">Seller: {listing.seller?.name}</p>
                             <div className="mt-2 grid grid-cols-2 md:grid-cols-4 gap-4">
                               <div>
-                                <p className="text-sm text-gray-500">Type</p>
+                                <p className="text-sm text-ink-soft">Type</p>
                                 <p className="font-medium">{listing.wasteType}</p>
                               </div>
                               <div>
-                                <p className="text-sm text-gray-500">Weight</p>
+                                <p className="text-sm text-ink-soft">Weight</p>
                                 <p className="font-medium">{listing.weight} kg</p>
                               </div>
                               <div>
-                                <p className="text-sm text-gray-500">Price</p>
+                                <p className="text-sm text-ink-soft">Price</p>
                                 <p className="font-medium">${listing.price}</p>
                               </div>
                               <div>
-                                <p className="text-sm text-gray-500">Location</p>
+                                <p className="text-sm text-ink-soft">Location</p>
                                 <p className="font-medium">{listing.location}</p>
                               </div>
                             </div>
@@ -957,11 +909,11 @@ const BuyerDashboard = () => {
                               <img
                                 src={listing.imageUrl}
                                 alt={listing.title}
-                                className="w-20 h-20 object-cover rounded-lg border border-gray-200"
+                                className="w-20 h-20 object-cover rounded-lg border border-ink/10"
                               />
                             ) : (
-                              <div className="w-20 h-20 bg-gray-200 rounded-lg flex items-center justify-center">
-                                <Package className="w-8 h-8 text-gray-400" />
+                              <div className="w-20 h-20 bg-green-20-soft rounded-lg flex items-center justify-center">
+                                <Package className="w-8 h-8 text-ink-soft" />
                               </div>
                             )}
                           </div>
@@ -977,52 +929,52 @@ const BuyerDashboard = () => {
           {activeSection === 'profile' && (
             <>
               <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">Profile Settings</h1>
-                <p className="text-gray-600">Manage your account information</p>
+                <h1 className="font-display text-3xl font-bold text-ink mb-2">Profile Settings</h1>
+                <p className="text-ink-soft">Manage your account information</p>
               </div>
 
-              <div className="bg-white rounded-lg shadow">
+              <div className="bg-white rounded-2xl border border-ink/10">
                 <div className="p-6">
                   <div className="flex items-center mb-6">
-                    <div className="w-20 h-20 bg-gray-300 rounded-full flex items-center justify-center">
-                      <UserIcon className="w-10 h-10 text-gray-600" />
+                    <div className="w-20 h-20 bg-green-20-soft rounded-full flex items-center justify-center">
+                      <UserIcon className="w-10 h-10 text-ink-soft" />
                     </div>
                     <div className="ml-6">
-                      <h2 className="text-xl font-semibold text-gray-900">{user?.name}</h2>
-                      <p className="text-gray-600">{user?.email}</p>
-                      <p className="text-gray-600">{user?.location}</p>
+                      <h2 className="text-xl font-semibold text-ink">{user?.name}</h2>
+                      <p className="text-ink-soft">{user?.email}</p>
+                      <p className="text-ink-soft">{user?.location}</p>
                     </div>
                   </div>
 
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                      <label className="block text-sm font-medium text-ink mb-2">Name</label>
                       <input
                         type="text"
                         defaultValue={user?.name}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                        className="w-full px-3 py-2 border border-ink/15 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                      <label className="block text-sm font-medium text-ink mb-2">Email</label>
                       <input
                         type="email"
                         defaultValue={user?.email}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                        className="w-full px-3 py-2 border border-ink/15 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Location</label>
+                      <label className="block text-sm font-medium text-ink mb-2">Location</label>
                       <input
                         type="text"
                         defaultValue={user?.location}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                        className="w-full px-3 py-2 border border-ink/15 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
 
-                    <button className="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors">
+                    <button className="w-full bg-green-700 text-white py-2.5 px-4 rounded-lg font-semibold hover:bg-green-700 transition-colors">
                       Save Changes
                     </button>
                   </div>
@@ -1030,8 +982,6 @@ const BuyerDashboard = () => {
               </div>
             </>
           )}
-            </div>
-          </div>
         </div>
       </div>
 
@@ -1041,24 +991,24 @@ const BuyerDashboard = () => {
         paymentModal.isOpen && (
           <div className="fixed inset-0 z-50 overflow-y-auto">
             <div className="flex items-center justify-center min-h-screen px-4">
-              <div className="fixed inset-0 bg-gray-500 bg-opacity-75" onClick={() => setPaymentModal({ isOpen: false, orderId: null, paymentMethod: 'cash_on_delivery' })}></div>
+              <div className="fixed inset-0 bg-ink/30 bg-opacity-75" onClick={() => setPaymentModal({ isOpen: false, orderId: null, paymentMethod: 'cash_on_delivery' })}></div>
 
               <div className="relative bg-white rounded-xl max-w-md w-full p-6 shadow-2xl">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-gray-900">Complete Payment</h3>
+                  <h3 className="text-xl font-bold text-ink">Complete Payment</h3>
                   <button
                     onClick={() => setPaymentModal({ isOpen: false, orderId: null, paymentMethod: 'cash_on_delivery' })}
-                    className="text-gray-400 hover:text-gray-600 transition-colors"
+                    className="text-ink-soft hover:text-ink-soft transition-colors"
                   >
                     <X className="w-6 h-6" />
                   </button>
                 </div>
 
                 <div className="mb-4">
-                  <p className="text-sm text-gray-600 mb-4">Select your preferred payment method:</p>
+                  <p className="text-sm text-ink-soft mb-4">Select your preferred payment method:</p>
 
                   <div className="space-y-3">
-                    <label className="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <label className="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-green-20">
                       <input
                         type="radio"
                         name="paymentMethod"
@@ -1068,12 +1018,12 @@ const BuyerDashboard = () => {
                         className="mr-3"
                       />
                       <div>
-                        <p className="font-medium text-gray-900">Cash on Delivery</p>
-                        <p className="text-sm text-gray-500">Pay when you receive the order</p>
+                        <p className="font-medium text-ink">Cash on Delivery</p>
+                        <p className="text-sm text-ink-soft">Pay when you receive the order</p>
                       </div>
                     </label>
 
-                    <label className="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <label className="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-green-20">
                       <input
                         type="radio"
                         name="paymentMethod"
@@ -1083,12 +1033,12 @@ const BuyerDashboard = () => {
                         className="mr-3"
                       />
                       <div>
-                        <p className="font-medium text-gray-900">Credit Card</p>
-                        <p className="text-sm text-gray-500">Pay securely with your credit card</p>
+                        <p className="font-medium text-ink">Credit Card</p>
+                        <p className="text-sm text-ink-soft">Pay securely with your credit card</p>
                       </div>
                     </label>
 
-                    <label className="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <label className="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-green-20">
                       <input
                         type="radio"
                         name="paymentMethod"
@@ -1098,12 +1048,12 @@ const BuyerDashboard = () => {
                         className="mr-3"
                       />
                       <div>
-                        <p className="font-medium text-gray-900">PayPal</p>
-                        <p className="text-sm text-gray-500">Pay with your PayPal account</p>
+                        <p className="font-medium text-ink">PayPal</p>
+                        <p className="text-sm text-ink-soft">Pay with your PayPal account</p>
                       </div>
                     </label>
 
-                    <label className="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <label className="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-green-20">
                       <input
                         type="radio"
                         name="paymentMethod"
@@ -1113,8 +1063,8 @@ const BuyerDashboard = () => {
                         className="mr-3"
                       />
                       <div>
-                        <p className="font-medium text-gray-900">Bank Transfer</p>
-                        <p className="text-sm text-gray-500">Direct bank transfer</p>
+                        <p className="font-medium text-ink">Bank Transfer</p>
+                        <p className="text-sm text-ink-soft">Direct bank transfer</p>
                       </div>
                     </label>
                   </div>
@@ -1123,13 +1073,13 @@ const BuyerDashboard = () => {
                 <div className="flex gap-3">
                   <button
                     onClick={() => setPaymentModal({ isOpen: false, orderId: null, paymentMethod: 'cash_on_delivery' })}
-                    className="flex-1 px-4 py-2 text-gray-700 bg-gray-100 border border-gray-300 rounded-lg hover:bg-gray-200 transition-colors"
+                    className="flex-1 px-4 py-2 text-ink bg-green-20-soft border border-ink/15 rounded-lg hover:bg-green-20-soft transition-colors"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={() => handlePayment(paymentModal.orderId)}
-                    className="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition-colors"
+                    className="flex-1 px-4 py-2 bg-green-700 text-white rounded-lg font-semibold hover:bg-green-700 transition-colors"
                   >
                     Process Payment
                   </button>
@@ -1145,14 +1095,14 @@ const BuyerDashboard = () => {
         trackingModal.isOpen && trackingModal.order && (
           <div className="fixed inset-0 z-50 overflow-y-auto">
             <div className="flex items-center justify-center min-h-screen px-4">
-              <div className="fixed inset-0 bg-gray-500 bg-opacity-75" onClick={() => setTrackingModal({ isOpen: false, order: null })}></div>
+              <div className="fixed inset-0 bg-ink/30 bg-opacity-75" onClick={() => setTrackingModal({ isOpen: false, order: null })}></div>
 
               <div className="relative bg-white rounded-xl max-w-2xl w-full p-6 shadow-2xl">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-gray-900">Order Tracking</h3>
+                  <h3 className="text-xl font-bold text-ink">Order Tracking</h3>
                   <button
                     onClick={() => setTrackingModal({ isOpen: false, order: null })}
-                    className="text-gray-400 hover:text-gray-600 transition-colors"
+                    className="text-ink-soft hover:text-ink-soft transition-colors"
                   >
                     <X className="w-6 h-6" />
                   </button>
@@ -1161,16 +1111,16 @@ const BuyerDashboard = () => {
                 <div className="mb-6">
                   <div className="flex items-center justify-between mb-4">
                     <div>
-                      <p className="text-sm text-gray-600">Order ID</p>
-                      <p className="font-semibold text-gray-900">{trackingModal.order.orderId}</p>
+                      <p className="text-sm text-ink-soft">Order ID</p>
+                      <p className="font-semibold text-ink">{trackingModal.order.orderId}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm text-gray-600">Status</p>
+                      <p className="text-sm text-ink-soft">Status</p>
                       <span className={`inline-flex px-3 py-1 text-xs font-semibold rounded-full ${trackingModal.order.status === 'pending' ? 'bg-amber-100 text-amber-800 border border-amber-200' :
-                        trackingModal.order.status === 'confirmed' ? 'bg-blue-100 text-blue-800 border border-blue-200' :
+                        trackingModal.order.status === 'confirmed' ? 'bg-primary-100 text-primary-800 border border-primary-200' :
                           trackingModal.order.status === 'processing' ? 'bg-purple-100 text-purple-800 border border-purple-200' :
-                            trackingModal.order.status === 'shipped' ? 'bg-indigo-100 text-indigo-800 border border-indigo-200' :
-                              trackingModal.order.status === 'delivered' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' :
+                            trackingModal.order.status === 'shipped' ? 'bg-primary-100 text-primary-800 border border-primary-200' :
+                              trackingModal.order.status === 'delivered' ? 'bg-primary-100 text-primary-800 border border-primary-200' :
                                 'bg-rose-100 text-rose-800 border border-rose-200'
                         }`}>
                         {trackingModal.order.status}
@@ -1179,15 +1129,15 @@ const BuyerDashboard = () => {
                   </div>
 
                   {trackingModal.order.trackingNumber && (
-                    <div className="bg-indigo-50 rounded-lg p-4 border border-indigo-200 mb-6">
+                    <div className="bg-primary-50 rounded-lg p-4 border border-primary-200 mb-6">
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="text-sm font-semibold text-indigo-700 mb-1">Tracking Number</p>
-                          <p className="text-lg font-mono text-gray-900">{trackingModal.order.trackingNumber}</p>
-                          <p className="text-sm text-gray-600 mt-1">Carrier: {trackingModal.order.shippingCarrier || 'Local Courier'}</p>
+                          <p className="text-sm font-semibold text-primary-700 mb-1">Tracking Number</p>
+                          <p className="text-lg font-mono text-ink">{trackingModal.order.trackingNumber}</p>
+                          <p className="text-sm text-ink-soft mt-1">Carrier: {trackingModal.order.shippingCarrier || 'Local Courier'}</p>
                         </div>
                         <button
-                          className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700 transition-colors"
+                          className="px-4 py-2 bg-green-700 text-white text-sm rounded-lg hover:bg-green-700 transition-colors"
                           onClick={() => window.open(`https://www.google.com/search?q=${trackingModal.order.trackingNumber}`, '_blank')}
                         >
                           Track Online
@@ -1198,19 +1148,19 @@ const BuyerDashboard = () => {
 
                   {/* Order Timeline */}
                   <div className="space-y-4">
-                    <h4 className="text-lg font-semibold text-gray-900">Order Timeline</h4>
+                    <h4 className="text-lg font-semibold text-ink">Order Timeline</h4>
 
                     {trackingModal.order.orderTimeline && trackingModal.order.orderTimeline.length > 0 ? (
                       <div className="space-y-3">
                         {trackingModal.order.orderTimeline.map((event, index) => (
                           <div key={index} className="flex items-start">
-                            <div className="flex-shrink-0 w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
-                              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <div className="flex-shrink-0 w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+                              <div className="w-3 h-3 bg-primary-500 rounded-full"></div>
                             </div>
                             <div className="ml-4 flex-1">
                               <div className="flex items-center justify-between">
-                                <p className="text-sm font-medium text-gray-900">{event.description}</p>
-                                <p className="text-xs text-gray-500">
+                                <p className="text-sm font-medium text-ink">{event.description}</p>
+                                <p className="text-xs text-ink-soft">
                                   {new Date(event.timestamp).toLocaleDateString()} {new Date(event.timestamp).toLocaleTimeString()}
                                 </p>
                               </div>
@@ -1219,18 +1169,18 @@ const BuyerDashboard = () => {
                         ))}
                       </div>
                     ) : (
-                      <p className="text-gray-500">No timeline events available</p>
+                      <p className="text-ink-soft">No timeline events available</p>
                     )}
                   </div>
 
                   {/* Estimated Delivery */}
                   {trackingModal.order.estimatedDelivery && (
-                    <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="mt-6 p-4 bg-primary-50 rounded-lg border border-primary-200">
                       <div className="flex items-center">
-                        <Package className="w-5 h-5 text-blue-600 mr-2" />
+                        <Package className="w-5 h-5 text-primary-600 mr-2" />
                         <div>
-                          <p className="text-sm font-semibold text-blue-700">Estimated Delivery</p>
-                          <p className="text-gray-900">{new Date(trackingModal.order.estimatedDelivery).toLocaleDateString()}</p>
+                          <p className="text-sm font-semibold text-primary-700">Estimated Delivery</p>
+                          <p className="text-ink">{new Date(trackingModal.order.estimatedDelivery).toLocaleDateString()}</p>
                         </div>
                       </div>
                     </div>
@@ -1240,7 +1190,7 @@ const BuyerDashboard = () => {
                 <div className="flex gap-3">
                   <button
                     onClick={() => setTrackingModal({ isOpen: false, order: null })}
-                    className="w-full px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
+                    className="w-full px-4 py-2 bg-green-20-soft text-ink rounded-lg hover:bg-green-20-soft transition-colors"
                   >
                     Close
                   </button>

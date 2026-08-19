@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -14,6 +16,8 @@
       sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: theme('colors.primary.100');
+    color: theme('colors.primary.800');
   }
 }
 
@@ -53,6 +57,27 @@
     animation: fadeIn 0.5s ease-in-out;
   }
   
+  .radar-ring {
+    position: absolute;
+    border: 1.5px solid #4B6E8C;
+    border-radius: 9999px;
+    opacity: 0;
+    animation: ringPulse 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
+
+  @keyframes ringPulse {
+    0% {
+      width: 24px;
+      height: 24px;
+      opacity: 0.7;
+    }
+    100% {
+      width: 230px;
+      height: 230px;
+      opacity: 0;
+    }
+  }
+
   @keyframes fadeIn {
     from {
       opacity: 0;
@@ -273,11 +298,11 @@
   }
 
   .waste-type-ewaste {
-    @apply bg-red-100 text-red-800;
+    @apply bg-green-100 text-green-800;
   }
 
   .waste-type-construction {
-    @apply bg-orange-100 text-orange-800;
+    @apply bg-green-100 text-green-800;
   }
 
   .waste-type-glass {

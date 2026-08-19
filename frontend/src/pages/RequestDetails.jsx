@@ -65,11 +65,11 @@ const RequestDetails = () => {
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'pending': return 'bg-yellow-100 text-yellow-800';
-      case 'accepted': return 'bg-green-100 text-green-800';
-      case 'rejected': return 'bg-red-100 text-red-800';
-      case 'completed': return 'bg-blue-100 text-blue-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'pending': return 'bg-mustard-tint text-mustard-text';
+      case 'accepted': return 'bg-primary-50 text-primary-700';
+      case 'rejected': return 'bg-red-50 text-red-600';
+      case 'completed': return 'bg-primary-50 text-primary-700';
+      default: return 'bg-paper-soft text-ink-soft';
     }
   };
 
@@ -85,16 +85,16 @@ const RequestDetails = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-paper">
         <Navbar />
         <div className="max-w-4xl mx-auto px-4 py-8">
           <div className="animate-pulse">
-            <div className="bg-white rounded-lg shadow-lg p-6">
-              <div className="h-8 bg-gray-200 rounded mb-4"></div>
+            <div className="bg-white rounded-2xl border border-ink/10 p-6">
+              <div className="h-8 bg-paper-soft rounded mb-4"></div>
               <div className="space-y-4">
-                <div className="h-4 bg-gray-200 rounded"></div>
-                <div className="h-4 bg-gray-200 rounded"></div>
-                <div className="h-4 bg-gray-200 rounded w-3/4"></div>
+                <div className="h-4 bg-paper-soft rounded"></div>
+                <div className="h-4 bg-paper-soft rounded"></div>
+                <div className="h-4 bg-paper-soft rounded w-3/4"></div>
               </div>
             </div>
           </div>
@@ -105,24 +105,20 @@ const RequestDetails = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-paper">
         <Navbar />
         <div className="max-w-4xl mx-auto px-4 py-8">
-          <div className="bg-red-50 border border-red-200 rounded-lg p-6">
-            <div className="flex items-center mb-4">
-              <div className="flex-shrink-0">
-                <XCircle className="h-8 w-8 text-red-500" />
-              </div>
-              <div>
-                <h2 className="text-xl font-semibold text-red-800">Error Loading Request</h2>
-                <p className="text-red-600 mt-2">{error}</p>
-              </div>
+          <div className="bg-white border border-ink/10 rounded-2xl p-8 text-center">
+            <div className="mx-auto w-12 h-12 rounded-full bg-red-50 text-red-500 flex items-center justify-center mb-4">
+              <XCircle className="h-6 w-6" />
             </div>
+            <h2 className="font-display text-xl font-bold text-ink">Error loading request</h2>
+            <p className="text-ink-soft mt-2 text-sm">{error}</p>
             <button
               onClick={() => navigate(-1)}
-              className="mt-4 w-full bg-red-600 text-white py-2 px-4 rounded-md hover:bg-red-700 transition-colors"
+              className="mt-6 bg-rust-500 text-white py-2.5 px-6 rounded-lg text-sm font-semibold hover:bg-rust-600 transition-colors"
             >
-              Go Back
+              Go back
             </button>
           </div>
         </div>
@@ -132,20 +128,20 @@ const RequestDetails = () => {
 
   if (!request) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-paper">
         <Navbar />
         <div className="max-w-4xl mx-auto px-4 py-8">
-          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
-            <div className="text-center">
-              <Package className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
-              <h2 className="text-xl font-semibold text-yellow-800">Request Not Found</h2>
-              <p className="text-yellow-600 mt-2">The request you're looking for doesn't exist or has been removed.</p>
+          <div className="bg-white border border-ink/10 rounded-2xl p-8 text-center">
+            <div className="mx-auto w-12 h-12 rounded-full bg-mustard-tint text-mustard-text flex items-center justify-center mb-4">
+              <Package className="h-6 w-6" />
             </div>
+            <h2 className="font-display text-xl font-bold text-ink">Request not found</h2>
+            <p className="text-ink-soft mt-2 text-sm">The request you're looking for doesn't exist or has been removed.</p>
             <button
               onClick={() => navigate('/buyer-dashboard')}
-              className="mt-4 w-full bg-yellow-600 text-white py-2 px-4 rounded-md hover:bg-yellow-700 transition-colors"
+              className="mt-6 bg-rust-500 text-white py-2.5 px-6 rounded-lg text-sm font-semibold hover:bg-rust-600 transition-colors"
             >
-              Back to Dashboard
+              Back to dashboard
             </button>
           </div>
         </div>
@@ -154,87 +150,85 @@ const RequestDetails = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper">
       <Navbar />
-      <div className="max-w-4xl mx-auto px-4 py-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
         {/* Header */}
-        <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
-          <div className="flex items-center justify-between">
+        <div className="bg-white rounded-2xl border border-ink/10 p-6 mb-5">
+          <div className="flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => navigate(-1)}
-                className="text-gray-600 hover:text-gray-800 transition-colors"
+                className="text-ink-soft hover:text-ink transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
-              <h1 className="text-2xl font-bold text-gray-900">Request Details</h1>
+              <h1 className="font-display text-2xl font-bold text-ink">Request Details</h1>
             </div>
-            <div className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(request.status)}`}>
+            <div className={`font-mono flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ${getStatusColor(request.status)}`}>
               {getStatusIcon(request.status)}
-              <span className="ml-2">{request.status.charAt(0).toUpperCase() + request.status.slice(1)}</span>
+              {request.status}
             </div>
           </div>
         </div>
 
         {/* Request Information */}
-        <div className="bg-white rounded-lg shadow-lg p-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="bg-white rounded-2xl border border-ink/10 p-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Left Column - Request Details */}
             <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">Request Information</h3>
-                
+                <h3 className="font-display text-base font-semibold text-ink mb-3">Request Information</h3>
+
                 <div className="space-y-3">
-                  <div className="flex items-center space-x-2">
-                    <Package className="w-5 h-5 text-gray-400" />
+                  <div className="flex items-start gap-2.5 text-sm">
+                    <Package className="w-4 h-4 text-ink-soft mt-0.5 flex-shrink-0" />
                     <div>
-                      <span className="font-medium">Listing:</span>
-                      <span className="text-gray-600">{request.listing?.title || 'N/A'}</span>
+                      <span className="font-medium text-ink">Listing: </span>
+                      <span className="text-ink-soft">{request.listing?.title || 'N/A'}</span>
                     </div>
                   </div>
-                  
-                  <div className="flex items-center space-x-2">
-                    <MapPin className="w-5 h-5 text-gray-400" />
+
+                  <div className="flex items-start gap-2.5 text-sm">
+                    <MapPin className="w-4 h-4 text-ink-soft mt-0.5 flex-shrink-0" />
                     <div>
-                      <span className="font-medium">Location:</span>
-                      <span className="text-gray-600">{request.listing?.location || 'N/A'}</span>
+                      <span className="font-medium text-ink">Location: </span>
+                      <span className="text-ink-soft">{request.listing?.location || 'N/A'}</span>
                     </div>
                   </div>
-                  
-                  <div className="flex items-center space-x-2">
-                    <DollarSign className="w-5 h-5 text-gray-400" />
+
+                  <div className="flex items-start gap-2.5 text-sm">
+                    <DollarSign className="w-4 h-4 text-ink-soft mt-0.5 flex-shrink-0" />
                     <div>
-                      <span className="font-medium">Price:</span>
-                      <span className="text-gray-600">
-                        {request.negotiatedPrice ? (
-                          <div className="flex items-center space-x-2">
-                            <span className="line-through text-gray-400">₹{request.listing?.price || 'N/A'}</span>
-                            <span className="text-green-600 font-semibold">₹{request.negotiatedPrice}</span>
-                            <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">
-                              Negotiated Price
-                            </span>
-                          </div>
-                        ) : (
-                          <span>₹{request.listing?.price || 'N/A'}</span>
-                        )}
-                      </span>
+                      <span className="font-medium text-ink">Price: </span>
+                      {request.negotiatedPrice ? (
+                        <span className="inline-flex items-center gap-2">
+                          <span className="line-through text-ink-soft">₹{request.listing?.price || 'N/A'}</span>
+                          <span className="text-primary-600 font-semibold">₹{request.negotiatedPrice}</span>
+                          <span className="font-mono text-xs text-mustard-text bg-mustard-tint px-2 py-0.5 rounded-full">
+                            negotiated
+                          </span>
+                        </span>
+                      ) : (
+                        <span className="text-ink-soft">₹{request.listing?.price || 'N/A'}</span>
+                      )}
                     </div>
                   </div>
-                  
-                  <div className="flex items-center space-x-2">
-                    <Calendar className="w-5 h-5 text-gray-400" />
+
+                  <div className="flex items-start gap-2.5 text-sm">
+                    <Calendar className="w-4 h-4 text-ink-soft mt-0.5 flex-shrink-0" />
                     <div>
-                      <span className="font-medium">Requested:</span>
-                      <span className="text-gray-600">{new Date(request.createdAt).toLocaleDateString()}</span>
+                      <span className="font-medium text-ink">Requested: </span>
+                      <span className="font-mono text-ink-soft">{new Date(request.createdAt).toLocaleDateString()}</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">Message</h3>
-                <div className="bg-gray-50 rounded-lg p-4">
-                  <p className="text-gray-700">{request.message}</p>
+                <h3 className="font-display text-base font-semibold text-ink mb-3">Message</h3>
+                <div className="bg-paper rounded-lg border border-ink/10 p-4">
+                  <p className="text-sm text-ink">{request.message || 'No message provided'}</p>
                 </div>
               </div>
             </div>
@@ -242,13 +236,13 @@ const RequestDetails = () => {
             {/* Right Column - Status & Actions */}
             <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">Status</h3>
+                <h3 className="font-display text-base font-semibold text-ink mb-3">Status</h3>
                 <div className={`p-4 rounded-lg ${getStatusColor(request.status)}`}>
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center gap-2 font-mono text-sm font-semibold">
                     {getStatusIcon(request.status)}
-                    <span className="font-medium">{request.status.charAt(0).toUpperCase() + request.status.slice(1)}</span>
+                    {request.status}
                   </div>
-                  <p className="text-sm mt-2">
+                  <p className="text-sm mt-2 opacity-90">
                     {request.status === 'pending' && 'Your request is waiting for seller response.'}
                     {request.status === 'accepted' && 'Seller has accepted your request! You can proceed with payment.'}
                     {request.status === 'rejected' && 'Seller has declined this request.'}
@@ -260,18 +254,18 @@ const RequestDetails = () => {
               {/* Seller Actions */}
               {user?.role === 'seller' && request.status === 'pending' && (
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">Actions</h3>
+                  <h3 className="font-display text-base font-semibold text-ink mb-3">Actions</h3>
                   <div className="space-y-3">
                     <button
                       onClick={() => handleStatusUpdate('accepted')}
-                      className="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors flex items-center justify-center space-x-2"
+                      className="w-full bg-primary-500 text-white py-2.5 px-4 rounded-lg text-sm font-semibold hover:bg-primary-600 transition-colors flex items-center justify-center gap-2"
                     >
                       <CheckCircle className="w-4 h-4" />
                       Accept Request
-                    </button>
+                    </button>                    node scripts/seed.js
                     <button
                       onClick={() => handleStatusUpdate('rejected')}
-                      className="w-full bg-red-600 text-white py-2 px-4 rounded-md hover:bg-red-700 transition-colors flex items-center justify-center space-x-2"
+                      className="w-full bg-white text-red-600 border border-red-200 py-2.5 px-4 rounded-lg text-sm font-semibold hover:bg-red-50 transition-colors flex items-center justify-center gap-2"
                     >
                       <XCircle className="w-4 h-4" />
                       Reject Request
@@ -283,18 +277,18 @@ const RequestDetails = () => {
               {/* Buyer Actions */}
               {user?.role === 'buyer' && request.status === 'accepted' && (
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">Next Steps</h3>
+                  <h3 className="font-display text-base font-semibold text-ink mb-3">Next Steps</h3>
                   <div className="space-y-3">
                     <button
                       onClick={() => navigate(`/orders/create/${request._id}`)}
-                      className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2"
+                      className="w-full bg-rust-500 text-white py-2.5 px-4 rounded-lg text-sm font-semibold hover:bg-rust-600 transition-colors flex items-center justify-center gap-2"
                     >
                       <DollarSign className="w-4 h-4" />
                       Proceed to Payment
                     </button>
                     <button
                       onClick={() => navigate(`/chat/${request.chat?._id}`)}
-                      className="w-full bg-gray-600 text-white py-2 px-4 rounded-md hover:bg-gray-700 transition-colors flex items-center justify-center space-x-2"
+                      className="w-full bg-white text-ink border border-ink/15 py-2.5 px-4 rounded-lg text-sm font-semibold hover:bg-paper-soft transition-colors flex items-center justify-center gap-2"
                     >
                       <MessageSquare className="w-4 h-4" />
                       Chat with Seller

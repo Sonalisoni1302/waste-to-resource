@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
 
 const Login = () => {
   console.log('🔑 Login component mounted');
@@ -82,72 +80,96 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Navbar />
-      
-      <div className="flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md w-full space-y-8">
-          <div>
-            <div className="mx-auto h-12 w-12 bg-green-600 rounded-full flex items-center justify-center">
-              <svg className="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
-              </svg>
+    <div className="min-h-screen bg-green-20 flex items-center justify-center p-4 sm:p-6">
+      <div className="max-w-5xl w-full bg-white border border-ink/10 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 shadow-sm">
+
+        {/* Left brand panel */}
+        <div className="hidden lg:flex relative bg-primary-500 flex-col justify-between p-12 overflow-hidden text-white">
+          {/* decorative waves */}
+          <svg
+            className="absolute inset-x-0 bottom-0 w-full"
+            viewBox="0 0 400 220"
+            preserveAspectRatio="none"
+            style={{ height: '55%' }}
+          >
+            <path d="M0,120 C80,180 180,60 400,130 L400,220 L0,220 Z" fill="rgba(241,237,226,0.08)" />
+            <path d="M0,150 C100,90 220,190 400,110 L400,220 L0,220 Z" fill="rgba(241,237,226,0.12)" />
+            <path d="M0,180 C120,140 260,220 400,160 L400,220 L0,220 Z" fill="#2B4128" />
+          </svg>
+
+          <Link to="/" className="relative z-10 flex items-center gap-2">
+            <div className="w-7 h-7 bg-green-700 rounded-md relative">
+              <span className="absolute inset-[6px] border-2 border-primary-500 rounded-sm"></span>
             </div>
-            <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-              Sign in to your account
-            </h2>
-            <p className="mt-2 text-center text-sm text-gray-600">
-              Or{' '}
-              <Link
-                to="/signup"
-                className="font-medium text-green-600 hover:text-green-500"
-              >
-                create a new account
-              </Link>
+            <span className="font-display text-lg font-bold">Waste-to-Resource</span>
+          </Link>
+
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold bg-white/10 px-3 py-1.5 rounded-full mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+              welcome back
+            </div>
+            <h1 className="font-display text-4xl font-bold leading-tight mb-4">
+              Turn waste into<br />a resource
+            </h1>
+            <p className="text-primary-100 max-w-xs leading-relaxed">
+              Sign in to manage your listings, track requests, and connect with buyers and sellers near you.
             </p>
           </div>
-          
-          <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+
+          <p className="relative z-10 font-mono text-xs text-primary-100">
+            Building a circular economy, together.
+          </p>
+        </div>
+
+        {/* Right form panel */}
+        <div className="flex flex-col justify-center p-8 sm:p-12">
+          <h2 className="font-display text-3xl font-bold text-ink mb-2">
+            Login
+          </h2>
+          <p className="text-sm text-ink-soft mb-8">
+            Welcome back — sign in to continue to your account.
+          </p>
+
+          <form className="space-y-5" onSubmit={handleSubmit}>
             {error && (
-              <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-md">
+              <div className="bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3 rounded-lg">
                 {error}
               </div>
             )}
-            
-            <div className="space-y-4">
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-                  Email address
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm"
-                  placeholder="Enter your email"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-                  Password
-                </label>
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  autoComplete="current-password"
-                  required
-                  value={formData.password}
-                  onChange={handleChange}
-                  className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm"
-                  placeholder="Enter your password"
-                />
-              </div>
+
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-ink mb-1.5">
+                Email address
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                value={formData.email}
+                onChange={handleChange}
+                className="w-full px-4 py-3 text-sm border border-ink/15 rounded-lg bg-green-20 placeholder-ink-soft text-ink focus:outline-none focus:ring-2 focus:ring-primary-400"
+                placeholder="Enter your email"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="password" className="block text-sm font-medium text-ink mb-1.5">
+                Password
+              </label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                required
+                value={formData.password}
+                onChange={handleChange}
+                className="w-full px-4 py-3 text-sm border border-ink/15 rounded-lg bg-green-20 placeholder-ink-soft text-ink focus:outline-none focus:ring-2 focus:ring-primary-400"
+                placeholder="Enter your password"
+              />
             </div>
 
             <div className="flex items-center justify-between">
@@ -156,44 +178,46 @@ const Login = () => {
                   id="remember-me"
                   name="remember-me"
                   type="checkbox"
-                  className="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
+                  defaultChecked
+                  className="h-4 w-4 text-primary-500 focus:ring-primary-400 border-ink/15 rounded"
                 />
-                <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-900">
+                <label htmlFor="remember-me" className="ml-2 text-sm text-ink-soft">
                   Remember me
                 </label>
               </div>
 
-              <div className="text-sm">
-                <a href="#" className="font-medium text-green-600 hover:text-green-500">
-                  Forgot your password?
-                </a>
-              </div>
+              <a href="#" className="text-sm font-medium text-ink-soft hover:text-primary-600 italic">
+                Forgot your password?
+              </a>
             </div>
 
-            <div>
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
-              >
-                {isLoading ? (
-                  <>
-                    <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    Signing in...
-                  </>
-                ) : (
-                  'Sign in'
-                )}
-              </button>
-            </div>
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="w-full flex justify-center items-center gap-2 py-3.5 rounded-lg text-sm font-bold uppercase tracking-wide text-white bg-green-700 hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+            >
+              {isLoading ? (
+                <>
+                  <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  Signing in...
+                </>
+              ) : (
+                'Login'
+              )}
+            </button>
+
+            <p className="text-sm text-ink-soft pt-2">
+              New user?{' '}
+              <Link to="/register" className="font-semibold text-primary-600 hover:text-primary-700">
+                Signup
+              </Link>
+            </p>
           </form>
         </div>
       </div>
-      
-      <Footer />
     </div>
   );
 };

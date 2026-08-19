@@ -6,6 +6,8 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Marketplace from './pages/Marketplace';
+import ReportWaste from './pages/ReportWaste';
+import CentersDirectory from './pages/CentersDirectory';
 import ListingDetails from './pages/ListingDetails';
 import RequestDetails from './pages/RequestDetails';
 import ChatWithNegotiation from './components/ChatWithNegotiation';
@@ -50,6 +52,8 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/marketplace" element={<Marketplace />} />
+            <Route path="/report-waste" element={<ReportWaste />} />
+            <Route path="/centers" element={<CentersDirectory />} />
             <Route path="/listing/:id" element={<ListingDetails />} />
             
             {/* Dynamic Routes for Notifications */}

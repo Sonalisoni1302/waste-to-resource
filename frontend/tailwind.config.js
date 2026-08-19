@@ -7,16 +7,39 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
+          50: '#EAF0E8',
+          100: '#D3E0CE',
+          200: '#A7C29D',
+          300: '#7BA36C',
+          400: '#5A8748',
+          500: '#3E5C3A',
+          600: '#2B4128',
+          700: '#22331F',
+          800: '#1A2718',
+          900: '#131B11',
+        },
+        paper: {
+          DEFAULT: '#F1EDE2',
+          soft: '#E7E1D2',
+        },
+        ink: {
+          DEFAULT: '#22281F',
+          soft: '#5B6255',
+        },
+        rust: {
+          50: '#F5DED2',
+          400: '#D3652C',
+          500: '#C1501F',
+          600: '#A4441B',
+        },
+        slate: {
+          tint: '#DEE7EE',
+          DEFAULT: '#4B6E8C',
+        },
+        mustard: {
+          tint: '#F6E7C8',
+          DEFAULT: '#D9A441',
+          text: '#8A6112',
         },
         secondary: {
           50: '#f8fafc',
@@ -69,6 +92,8 @@ module.exports = {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',

@@ -72,40 +72,40 @@ const ChatComponent = ({ chatId, onClose }) => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
       </div>
     );
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-4xl h-[85vh] max-h-[700px] flex flex-col m-4">
-        {/* Chat Header - Theme Consistent */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-200 bg-gradient-to-r from-green-50 to-emerald-50 rounded-t-xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40">
+      <div className="bg-white rounded-2xl border border-ink/10 shadow-lg w-full max-w-4xl h-[85vh] max-h-[700px] flex flex-col m-4">
+        {/* Chat Header */}
+        <div className="flex items-center justify-between p-4 border-b border-ink/10">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+            <div className="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center">
               <MessageCircle className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-900">
+              <h3 className="font-display text-base font-bold text-ink">
                 {chat?.listing?.title || 'Chat'}
               </h3>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-ink-soft">
                 {chat?.participants?.find(p => p._id !== user.id)?.name || 'Seller'}
               </p>
             </div>
           </div>
-          <div className="flex items-center space-x-2">
-            <span className={`px-3 py-1 text-xs font-semibold rounded-full ${
+          <div className="flex items-center space-x-3">
+            <span className={`font-mono px-2.5 py-1 text-xs font-semibold rounded-full ${
               chat?.status === 'active' 
-                ? 'bg-green-100 text-green-800' 
-                : 'bg-gray-100 text-gray-800'
+                ? 'bg-primary-50 text-primary-700' 
+                : 'bg-paper-soft text-ink-soft'
             }`}>
               {chat?.status || 'active'}
             </span>
             <button
               onClick={onClose}
-              className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-2 text-ink-soft hover:text-ink hover:bg-paper-soft rounded-lg transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -113,12 +113,14 @@ const ChatComponent = ({ chatId, onClose }) => {
         </div>
 
         {/* Messages Container - Scrollable */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50">
+        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-paper">
           {messages.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full text-gray-500">
-              <MessageCircle className="w-16 h-16 text-gray-300 mb-4" />
-              <p className="text-lg font-medium">No messages yet</p>
-              <p className="text-sm">Start the conversation with a message</p>
+            <div className="flex flex-col items-center justify-center h-full text-ink-soft">
+              <div className="w-14 h-14 rounded-full bg-primary-50 text-primary-600 flex items-center justify-center mb-4">
+                <MessageCircle className="w-7 h-7" />
+              </div>
+              <p className="text-sm font-medium text-ink">No messages yet</p>
+              <p className="text-xs text-ink-soft mt-1">Start the conversation with a message</p>
             </div>
           ) : (
             messages.map((message, index) => {
@@ -137,14 +139,14 @@ const ChatComponent = ({ chatId, onClose }) => {
                   key={index}
                   className={`flex ${isSender ? 'justify-end' : 'justify-start'} mb-2`}
                 >
-                  <div className={`max-w-[70%] p-3 rounded-lg ${
+                  <div className={`max-w-[70%] p-3 rounded-2xl ${
                     isSender 
-                      ? 'bg-white text-gray-800 rounded-br-md shadow-sm border border-gray-300' 
-                      : 'bg-gray-100 text-gray-800 rounded-bl-md shadow-sm border border-gray-200'
+                      ? 'bg-primary-500 text-white rounded-br-md' 
+                      : 'bg-white text-ink rounded-bl-md border border-ink/10'
                   }`}>
                     {/* Sender Name */}
                     <div className={`text-xs font-medium mb-1 ${
-                      isSender ? 'text-gray-600' : 'text-gray-600'
+                      isSender ? 'text-primary-100' : 'text-ink-soft'
                     }`}>
                       {isSender ? 'You' : message.sender.name}
                     </div>
@@ -153,8 +155,8 @@ const ChatComponent = ({ chatId, onClose }) => {
                     <p className="text-sm leading-relaxed break-words">{message.text}</p>
                     
                     {/* Timestamp */}
-                    <div className={`text-xs mt-1 ${
-                      isSender ? 'text-gray-500' : 'text-gray-500'
+                    <div className={`font-mono text-[11px] mt-1 ${
+                      isSender ? 'text-primary-100' : 'text-ink-soft'
                     }`}>
                       {new Date(message.createdAt).toLocaleTimeString([], { 
                         hour: '2-digit', 
@@ -170,11 +172,11 @@ const ChatComponent = ({ chatId, onClose }) => {
         </div>
 
         {/* Message Input - Fixed at Bottom */}
-        <div className="p-4 border-t border-gray-200 bg-white rounded-b-xl">
+        <div className="p-4 border-t border-ink/10 bg-white rounded-b-2xl">
           {chat?.status === 'closed' ? (
-            <div className="flex items-center justify-center py-3 px-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-              <MessageCircle className="w-4 h-4 text-yellow-600 mr-2" />
-              <p className="text-sm text-yellow-800 font-medium">
+            <div className="flex items-center justify-center py-3 px-4 bg-mustard-tint border border-mustard/30 rounded-lg">
+              <MessageCircle className="w-4 h-4 text-mustard-text mr-2" />
+              <p className="text-sm text-mustard-text font-medium">
                 This chat has been closed
               </p>
             </div>
@@ -186,17 +188,14 @@ const ChatComponent = ({ chatId, onClose }) => {
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
                   placeholder="Type your message..."
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent pr-12 transition-all"
+                  className="w-full px-4 py-3 text-sm border border-ink/15 rounded-lg bg-paper focus:outline-none focus:ring-2 focus:ring-primary-400 pr-11 transition-all"
                   disabled={isLoading}
                 />
-                <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">
-                  <Send className="w-5 h-5" />
-                </div>
               </div>
               <button
                 type="submit"
                 disabled={!newMessage.trim() || isLoading}
-                className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center space-x-2 shadow-sm hover:shadow-md"
+                className="px-5 py-3 bg-rust-500 text-white rounded-lg text-sm font-semibold hover:bg-rust-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
               >
                 <Send className="w-4 h-4" />
                 <span className="hidden sm:inline">Send</span>

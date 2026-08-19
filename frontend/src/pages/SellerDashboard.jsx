@@ -261,111 +261,106 @@ const SellerDashboard = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-green-20 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-500 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading dashboard...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500 mx-auto mb-4"></div>
+          <p className="text-ink-soft">Loading dashboard...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-green-20">
       <Navbar />
 
-      <div className="flex">
-        {/* Sidebar */}
-        <div className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0`}>
-          <div className="flex items-center justify-between h-16 px-4 border-b lg:hidden">
-            <h2 className="text-lg font-semibold text-gray-900">Menu</h2>
-            <button
-              onClick={() => setSidebarOpen(false)}
-              className="text-gray-500 hover:text-gray-700"
-            >
-              <X className="h-6 w-6" />
-            </button>
-          </div>
-
-          <div className="flex flex-col h-full">
-            <div className="flex-1 px-4 py-6 space-y-2">
-              <button
-                onClick={() => handleNavigation('listings')}
-                className={`w-full flex items-center space-x-3 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg px-3 py-2 transition-colors ${activeSection === 'listings' ? 'bg-green-50 text-green-600' : ''
-                  }`}
-              >
-                <Package className="w-5 h-5" />
-                <span>My Listings</span>
-              </button>
-              <button
-                onClick={() => handleNavigation('requests')}
-                className={`w-full flex items-center space-x-3 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg px-3 py-2 transition-colors ${activeSection === 'requests' ? 'bg-green-50 text-green-600' : ''
-                  }`}
-              >
-                <Users className="w-5 h-5" />
-                <span>Buyer Requests</span>
-              </button>
-              <button
-                onClick={() => handleNavigation('analytics')}
-                className={`w-full flex items-center space-x-3 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg px-3 py-2 transition-colors ${activeSection === 'analytics' ? 'bg-green-50 text-green-600' : ''
-                  }`}
-              >
-                <TrendingUp className="w-5 h-5" />
-                <span>Analytics</span>
-              </button>
-              <button
-                onClick={() => handleNavigation('chats')}
-                className={`w-full flex items-center space-x-3 text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg px-3 py-2 transition-colors ${activeSection === 'chats' ? 'bg-green-50 text-green-600' : ''
-                  }`}
-              >
-                <MessageCircle className="w-5 h-5" />
-                <span>My Chats</span>
-              </button>
+      {/* Page header */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <div className="flex items-start justify-between flex-wrap gap-4 mb-6">
+          <div>
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-primary-700 bg-primary-50 px-3 py-1.5 rounded-full mb-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary-500 animate-pulse"></span>
+              seller dashboard
             </div>
-
-            <div className="px-4 py-6 border-t">
-              <button
-                onClick={handleLogout}
-                className="w-full flex items-center space-x-3 text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-lg px-3 py-2 transition-colors"
-              >
-                <LogOut className="w-5 h-5" />
-                <span>Logout</span>
-              </button>
-            </div>
+            <h1 className="font-display text-3xl font-bold text-ink">
+              Welcome back, {user?.name || 'there'}!
+            </h1>
           </div>
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+          >
+            <LogOut className="h-4 w-4" />
+            Logout
+          </button>
         </div>
 
-        {/* Main Content */}
-        <div className="flex-1 lg:ml-0">
-          {/* Mobile menu button */}
-          <div className="lg:hidden flex items-center justify-between p-4 border-b bg-white">
-            <button
-              onClick={() => setSidebarOpen(true)}
-              className="text-gray-500 hover:text-gray-700"
-            >
-              <Menu className="h-6 w-6" />
-            </button>
-            <h1 className="text-lg font-semibold text-gray-900">Seller Dashboard</h1>
-            <div></div>
-          </div>
+        {/* Tab navigation */}
+        <div className="flex gap-2 overflow-x-auto pb-4 -mx-1 px-1 border-b border-ink/10">
+          <button
+            onClick={() => handleNavigation('listings')}
+            className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono transition-colors ${activeSection === 'listings'
+              ? 'bg-primary-500 text-white'
+              : 'bg-white text-ink-soft border border-ink/15 hover:border-primary-400'
+              }`}
+          >
+            <Package className="h-4 w-4" />
+            my listings
+          </button>
 
-          <div className="p-4 lg:p-8">
+          <button
+            onClick={() => handleNavigation('requests')}
+            className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono transition-colors ${activeSection === 'requests'
+              ? 'bg-primary-500 text-white'
+              : 'bg-white text-ink-soft border border-ink/15 hover:border-primary-400'
+              }`}
+          >
+            <Users className="h-4 w-4" />
+            buyer requests
+          </button>
+
+          <button
+            onClick={() => handleNavigation('analytics')}
+            className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono transition-colors ${activeSection === 'analytics'
+              ? 'bg-primary-500 text-white'
+              : 'bg-white text-ink-soft border border-ink/15 hover:border-primary-400'
+              }`}
+          >
+            <TrendingUp className="h-4 w-4" />
+            analytics
+          </button>
+
+          <button
+            onClick={() => handleNavigation('chats')}
+            className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-mono transition-colors ${activeSection === 'chats'
+              ? 'bg-primary-500 text-white'
+              : 'bg-white text-ink-soft border border-ink/15 hover:border-primary-400'
+              }`}
+          >
+            <MessageCircle className="h-4 w-4" />
+            my chats
+          </button>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             {activeSection === 'listings' && (
               <>
                 {/* Page Header */}
                 <div className="mb-8">
-                  <h1 className="text-2xl font-bold text-gray-900 mb-2">My Listings</h1>
-                  <p className="text-gray-600">Manage your waste material listings</p>
+                  <h1 className="font-display text-2xl font-bold text-ink mb-2">My Listings</h1>
+                  <p className="text-ink-soft">Manage your waste material listings</p>
                 </div>
 
                 {showAddModal && (
                   <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-                    <div className="bg-white rounded-lg shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
-                      <div className="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-                        <h2 className="text-lg font-semibold text-gray-900">Add New Listing</h2>
+                    <div className="bg-white rounded-2xl border border-ink/10 max-w-lg w-full max-h-[90vh] overflow-y-auto">
+                      <div className="px-6 py-4 border-b border-ink/10 flex justify-between items-center">
+                        <h2 className="text-lg font-semibold text-ink">Add New Listing</h2>
                         <button
                           onClick={() => { setShowAddModal(false); resetListingForm(); }}
-                          className="text-gray-400 hover:text-gray-600"
+                          className="text-ink-soft hover:text-ink-soft"
                         >
                           <X className="h-5 w-5" />
                         </button>
@@ -379,27 +374,27 @@ const SellerDashboard = () => {
                         )}
 
                         <div>
-                          <label className="block text-sm font-medium text-gray-700">Title</label>
+                          <label className="block text-sm font-medium text-ink">Title</label>
                           <input
                             type="text"
                             name="title"
                             required
                             value={formData.title}
                             onChange={handleListingFormChange}
-                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-green-500 focus:border-green-500"
+                            className="mt-1 block w-full px-3 py-2 border border-ink/15 rounded-md text-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500"
                             placeholder="e.g. Cardboard boxes, 20kg bundle"
                           />
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">
                           <div>
-                            <label className="block text-sm font-medium text-gray-700">Waste Type</label>
+                            <label className="block text-sm font-medium text-ink">Waste Type</label>
                             <select
                               name="wasteType"
                               required
                               value={formData.wasteType}
                               onChange={handleListingFormChange}
-                              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-green-500 focus:border-green-500"
+                              className="mt-1 block w-full px-3 py-2 border border-ink/15 rounded-md text-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500"
                             >
                               <option value="">Select type</option>
                               <option value="Plastic">Plastic</option>
@@ -411,7 +406,7 @@ const SellerDashboard = () => {
                             </select>
                           </div>
                           <div>
-                            <label className="block text-sm font-medium text-gray-700">Weight (kg)</label>
+                            <label className="block text-sm font-medium text-ink">Weight (kg)</label>
                             <input
                               type="number"
                               name="weight"
@@ -420,13 +415,13 @@ const SellerDashboard = () => {
                               step="0.1"
                               value={formData.weight}
                               onChange={handleListingFormChange}
-                              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-green-500 focus:border-green-500"
+                              className="mt-1 block w-full px-3 py-2 border border-ink/15 rounded-md text-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label className="block text-sm font-medium text-gray-700">Price (₹)</label>
+                          <label className="block text-sm font-medium text-ink">Price (₹)</label>
                           <input
                             type="number"
                             name="price"
@@ -435,12 +430,12 @@ const SellerDashboard = () => {
                             step="0.01"
                             value={formData.price}
                             onChange={handleListingFormChange}
-                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-green-500 focus:border-green-500"
+                            className="mt-1 block w-full px-3 py-2 border border-ink/15 rounded-md text-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-sm font-medium text-gray-700">Description</label>
+                          <label className="block text-sm font-medium text-ink">Description</label>
                           <textarea
                             name="description"
                             required
@@ -449,32 +444,32 @@ const SellerDashboard = () => {
                             maxLength={500}
                             value={formData.description}
                             onChange={handleListingFormChange}
-                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-green-500 focus:border-green-500"
+                            className="mt-1 block w-full px-3 py-2 border border-ink/15 rounded-md text-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500"
                             placeholder="At least 10 characters"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-sm font-medium text-gray-700">Location</label>
+                          <label className="block text-sm font-medium text-ink">Location</label>
                           <input
                             type="text"
                             name="location"
                             required
                             value={formData.location}
                             onChange={handleListingFormChange}
-                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-green-500 focus:border-green-500"
+                            className="mt-1 block w-full px-3 py-2 border border-ink/15 rounded-md text-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500"
                             placeholder="City, State"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-sm font-medium text-gray-700">Image</label>
+                          <label className="block text-sm font-medium text-ink">Image</label>
                           <input
                             type="file"
                             accept="image/*"
                             required
                             onChange={(e) => setImageFile(e.target.files[0] || null)}
-                            className="mt-1 block w-full text-sm text-gray-600"
+                            className="mt-1 block w-full text-sm text-ink-soft"
                           />
                         </div>
 
@@ -482,14 +477,14 @@ const SellerDashboard = () => {
                           <button
                             type="button"
                             onClick={() => { setShowAddModal(false); resetListingForm(); }}
-                            className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50"
+                            className="px-4 py-2 border border-ink/15 rounded-lg text-ink hover:bg-green-20"
                           >
                             Cancel
                           </button>
                           <button
                             type="submit"
                             disabled={submitting}
-                            className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50"
+                            className="px-4 py-2.5 bg-green-900 text-white rounded-lg text-sm font-semibold hover:bg-green-500 disabled:opacity-50 transition-colors"
                           >
                             {submitting ? 'Creating...' : 'Create Listing'}
                           </button>
@@ -500,26 +495,26 @@ const SellerDashboard = () => {
                 )}
 
                 {/* Listings List */}
-                <div className="bg-white rounded-lg shadow overflow-hidden">
-                  <div className="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-                    <h2 className="text-lg font-semibold text-gray-900">Your Listings</h2>
+                <div className="bg-white rounded-2xl border border-ink/10 overflow-hidden">
+                  <div className="px-6 py-4 border-b border-ink/10 flex justify-between items-center">
+                    <h2 className="font-display text-lg font-semibold text-ink">Your Listings</h2>
                     <button
                       onClick={() => setShowAddModal(true)}
-                      className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                      className="px-4 py-2.5 bg-green-700 text-white rounded-lg text-sm font-semibold hover:bg-green-700 transition-colors"
                     >
                       Add New Listing
                     </button>
                   </div>
-                  <div className="divide-y divide-gray-200">
+                  <div className="divide-y divide-ink/10">
                     {listings.length === 0 ? (
                       <div className="text-center py-12">
-                        <Package className="mx-auto h-12 w-12 text-gray-400" />
-                        <h3 className="mt-2 text-sm font-medium text-gray-900">No listings yet</h3>
-                        <p className="mt-1 text-sm text-gray-500">Create your first listing to start selling</p>
+                        <Package className="mx-auto h-12 w-12 text-ink-soft" />
+                        <h3 className="mt-2 text-sm font-medium text-ink">No listings yet</h3>
+                        <p className="mt-1 text-sm text-ink-soft">Create your first listing to start selling</p>
                       </div>
                     ) : (
                       listings.map((listing) => (
-                        <div key={listing._id} className="p-6 hover:bg-gray-50 transition-colors">
+                        <div key={listing._id} className="p-6 hover:bg-green-20 transition-colors">
                           <div className="flex items-start justify-between">
 
                             {/* LEFT: Image + Content */}
@@ -534,27 +529,27 @@ const SellerDashboard = () => {
 
                               {/* TEXT CONTENT */}
                               <div className="flex-1">
-                                <h3 className="text-lg font-semibold text-gray-900">{listing.title}</h3>
-                                <p className="text-gray-600 mt-1">{listing.description}</p>
+                                <h3 className="text-lg font-semibold text-ink">{listing.title}</h3>
+                                <p className="text-ink-soft mt-1">{listing.description}</p>
 
                                 <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
                                   <div>
-                                    <p className="text-sm text-gray-500">Type</p>
+                                    <p className="text-sm text-ink-soft">Type</p>
                                     <p className="font-medium">{listing.wasteType}</p>
                                   </div>
                                   <div>
-                                    <p className="text-sm text-gray-500">Weight</p>
+                                    <p className="text-sm text-ink-soft">Weight</p>
                                     <p className="font-medium">{listing.weight} kg</p>
                                   </div>
                                   <div>
-                                    <p className="text-sm text-gray-500">Price</p>
+                                    <p className="text-sm text-ink-soft">Price</p>
                                     <p className="font-medium">₹{listing.price}</p>
                                   </div>
                                   <div>
-                                    <p className="text-sm text-gray-500">Status</p>
-                                    <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${listing.status === 'available' ? 'bg-green-100 text-green-800' :
+                                    <p className="text-sm text-ink-soft">Status</p>
+                                    <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${listing.status === 'available' ? 'bg-primary-100 text-primary-800' :
                                         listing.status === 'sold' ? 'bg-red-100 text-red-800' :
-                                          'bg-gray-100 text-gray-800'
+                                          'bg-green-20-soft text-ink'
                                       }`}>
                                       {listing.status || 'available'}
                                     </span>
@@ -565,7 +560,7 @@ const SellerDashboard = () => {
 
                             {/* RIGHT: Actions */}
                             <div className="flex space-x-2 ml-4">
-                              <button className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg">
+                              <button className="p-2 text-primary-600 hover:bg-primary-50 rounded-lg">
                                 <Edit2 className="w-4 h-4" />
                               </button>
                               <button className="p-2 text-red-600 hover:bg-red-50 rounded-lg">
@@ -586,38 +581,38 @@ const SellerDashboard = () => {
               <>
                 {/* Page Header */}
                 <div className="mb-8">
-                  <h1 className="text-2xl font-bold text-gray-900 mb-2">Buyer Requests</h1>
-                  <p className="text-gray-600">Manage and respond to requests from buyers</p>
+                  <h1 className="font-display text-2xl font-bold text-ink mb-2">Buyer Requests</h1>
+                  <p className="text-ink-soft">Manage and respond to requests from buyers</p>
                 </div>
 
                 {/* Requests List */}
-                <div className="bg-white rounded-lg shadow overflow-hidden">
-                  <div className="px-6 py-4 border-b border-gray-200">
-                    <h2 className="text-lg font-semibold text-gray-900">Buyer Requests</h2>
+                <div className="bg-white rounded-2xl border border-ink/10 overflow-hidden">
+                  <div className="px-6 py-4 border-b border-ink/10">
+                    <h2 className="text-lg font-semibold text-ink">Buyer Requests</h2>
                   </div>
-                  <div className="divide-y divide-gray-200">
+                  <div className="divide-y divide-ink/10">
                     {requests.length > 0 ? (
                       <div className="space-y-4">
                         {console.log('🔍 Rendering requests:', requests.map(r => ({ id: r._id, status: r.status, buyer: r.buyer?.name })))}
                         {requests.map((request) => (
-                          <div key={request._id} className="bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-100">
+                          <div key={request._id} className="bg-white rounded-2xl border border-ink/10 hover:border-primary-300 transition-all duration-300 overflow-hidden border border-ink/10">
                             <div className="flex flex-col lg:flex-row">
                               {/* Left Side - Request Details */}
                               <div className="flex-1 p-4">
                                 {/* Header Section */}
                                 <div className="flex items-start justify-between mb-4">
                                   <div className="flex items-center space-x-3">
-                                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                                    <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-purple-600 rounded-full flex items-center justify-center">
                                       <Users className="w-5 h-5 text-white" />
                                     </div>
                                     <div>
-                                      <h3 className="text-lg font-bold text-gray-900">{request.buyer?.name}</h3>
-                                      <p className="text-xs text-gray-500">{request.buyer?.email}</p>
+                                      <h3 className="text-lg font-bold text-ink">{request.buyer?.name}</h3>
+                                      <p className="text-xs text-ink-soft">{request.buyer?.email}</p>
                                     </div>
                                   </div>
                                   <div className="text-right">
                                     <span className={`inline-flex px-3 py-1 text-xs font-semibold rounded-full ${request.status === 'pending' ? 'bg-amber-100 text-amber-800 border border-amber-200' :
-                                        request.status === 'accepted' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' :
+                                        request.status === 'accepted' ? 'bg-primary-100 text-primary-800 border border-primary-200' :
                                           'bg-rose-100 text-rose-800 border border-rose-200'
                                       }`}>
                                       {request.status === 'pending' ? '⏳ Pending' :
@@ -629,40 +624,40 @@ const SellerDashboard = () => {
                                 {/* Request Details */}
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                   <div>
-                                    <p className="text-sm font-medium text-gray-700">Product Image</p>
+                                    <p className="text-sm font-medium text-ink">Product Image</p>
                                     {request.listing?.imageUrl ? (
                                       <img
                                         src={request.listing.imageUrl}
                                         alt={request.listing.title}
-                                        className="w-20 h-20 object-cover rounded-lg border border-gray-200"
+                                        className="w-20 h-20 object-cover rounded-lg border border-ink/10"
                                       />
                                     ) : (
-                                      <div className="w-20 h-20 bg-gray-200 rounded-lg flex items-center justify-center">
-                                        <Package className="w-8 h-8 text-gray-400" />
+                                      <div className="w-20 h-20 bg-green-20-soft rounded-lg flex items-center justify-center">
+                                        <Package className="w-8 h-8 text-ink-soft" />
                                       </div>
                                     )}
                                   </div>
                                   <div>
-                                    <p className="text-sm font-medium text-gray-700">Listing</p>
-                                    <p className="text-sm text-gray-900">{request.listing?.title}</p>
-                                    <p className="text-xs text-gray-500">ID: {request.listing?._id}</p>
+                                    <p className="text-sm font-medium text-ink">Listing</p>
+                                    <p className="text-sm text-ink">{request.listing?.title}</p>
+                                    <p className="text-xs text-ink-soft">ID: {request.listing?._id}</p>
                                   </div>
                                   <div>
-                                    <p className="text-sm font-medium text-gray-700">Offer Price</p>
+                                    <p className="text-sm font-medium text-ink">Offer Price</p>
                                     {request.negotiatedPrice ? (
                                       <div className="flex items-center space-x-2">
-                                        <span className="text-sm text-gray-900 line-through">
+                                        <span className="text-sm text-ink line-through">
                                           ₹{request.offerPrice || request.listing?.price}
                                         </span>
-                                        <span className="text-sm text-green-600 font-semibold">
+                                        <span className="text-sm text-primary-600 font-semibold">
                                           ₹{request.negotiatedPrice}
                                         </span>
-                                        <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">
+                                        <span className="bg-primary-100 text-primary-800 text-xs px-2 py-1 rounded-full">
                                           Negotiated
                                         </span>
                                       </div>
                                     ) : (
-                                      <p className="text-sm text-gray-900">₹{request.offerPrice || request.listing?.price}</p>
+                                      <p className="text-sm text-ink">₹{request.offerPrice || request.listing?.price}</p>
                                     )}
                                   </div>
                                 </div>
@@ -670,21 +665,21 @@ const SellerDashboard = () => {
                                 {/* Buyer Message */}
                                 {request.message && (
                                   <div className="mb-4">
-                                    <p className="text-sm font-medium text-gray-700 mb-1">Buyer Message</p>
-                                    <p className="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">{request.message}</p>
+                                    <p className="text-sm font-medium text-ink mb-1">Buyer Message</p>
+                                    <p className="text-sm text-ink-soft bg-green-20 p-3 rounded-lg">{request.message}</p>
                                   </div>
                                 )}
 
                                 {/* Response Message */}
                                 {request.responseMessage && (
                                   <div className="mb-4">
-                                    <p className="text-sm font-medium text-gray-700 mb-1">Your Response</p>
-                                    <p className="text-sm text-gray-600 bg-blue-50 p-3 rounded-lg">{request.responseMessage}</p>
+                                    <p className="text-sm font-medium text-ink mb-1">Your Response</p>
+                                    <p className="text-sm text-ink-soft bg-primary-50 p-3 rounded-lg">{request.responseMessage}</p>
                                   </div>
                                 )}
 
                                 {/* Timestamps */}
-                                <div className="flex items-center justify-between text-xs text-gray-500 mb-4">
+                                <div className="flex items-center justify-between text-xs text-ink-soft mb-4">
                                   <p>Received: {new Date(request.createdAt).toLocaleDateString()} {new Date(request.createdAt).toLocaleTimeString()}</p>
                                   {request.updatedAt && request.updatedAt !== request.createdAt && (
                                     <p>Updated: {new Date(request.updatedAt).toLocaleDateString()}</p>
@@ -701,7 +696,7 @@ const SellerDashboard = () => {
                                         status: 'accepted',
                                         responseMessage: ''
                                       })}
-                                      className="px-4 py-2 text-sm font-medium text-white bg-green-600 border border-transparent rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+                                      className="px-4 py-2 text-sm font-medium text-white bg-primary-600 border border-transparent rounded-md hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
                                     >
                                       Accept Request
                                     </button>
@@ -720,7 +715,7 @@ const SellerDashboard = () => {
                                 )}
                                 
                                 {/* Debug: Show request status */}
-                                <div className="text-xs text-gray-500 mt-2">
+                                <div className="text-xs text-ink-soft mt-2">
                                   Debug: Status = "{request.status}"
                                 </div>
                               </div>
@@ -731,9 +726,9 @@ const SellerDashboard = () => {
                     </div>
                   ) : (
                     <div className="text-center py-12">
-                      <Users className="mx-auto h-12 w-12 text-gray-400" />
-                      <h3 className="mt-2 text-sm font-medium text-gray-900">No requests yet</h3>
-                      <p className="mt-1 text-sm text-gray-500">When buyers send requests, they will appear here</p>
+                      <Users className="mx-auto h-12 w-12 text-ink-soft" />
+                      <h3 className="mt-2 text-sm font-medium text-ink">No requests yet</h3>
+                      <p className="mt-1 text-sm text-ink-soft">When buyers send requests, they will appear here</p>
                     </div>
                   )}
                   </div>
@@ -749,21 +744,21 @@ const SellerDashboard = () => {
               <>
                 {/* Page Header */}
                 <div className="mb-8">
-                  <h1 className="text-2xl font-bold text-gray-900 mb-2">My Chats</h1>
-                  <p className="text-gray-600">View your conversations with buyers</p>
+                  <h1 className="font-display text-2xl font-bold text-ink mb-2">My Chats</h1>
+                  <p className="text-ink-soft">View your conversations with buyers</p>
                 </div>
 
                 {/* Chats List */}
-                <div className="bg-white rounded-lg shadow overflow-hidden">
-                  <div className="px-6 py-4 border-b border-gray-200">
-                    <h2 className="text-lg font-semibold text-gray-900">Active Conversations</h2>
+                <div className="bg-white rounded-2xl border border-ink/10 overflow-hidden">
+                  <div className="px-6 py-4 border-b border-ink/10">
+                    <h2 className="text-lg font-semibold text-ink">Active Conversations</h2>
                   </div>
-                  <div className="divide-y divide-gray-200">
+                  <div className="divide-y divide-ink/10">
                     {chats.length === 0 ? (
                       <div className="text-center py-12">
-                        <MessageCircle className="mx-auto h-12 w-12 text-gray-400" />
-                        <h3 className="mt-2 text-sm font-medium text-gray-900">No chats yet</h3>
-                        <p className="mt-1 text-sm text-gray-500">When buyers send requests, chats will appear here</p>
+                        <MessageCircle className="mx-auto h-12 w-12 text-ink-soft" />
+                        <h3 className="mt-2 text-sm font-medium text-ink">No chats yet</h3>
+                        <p className="mt-1 text-sm text-ink-soft">When buyers send requests, chats will appear here</p>
                       </div>
                     ) : (
                       chats.map((chat) => (
@@ -780,37 +775,35 @@ const SellerDashboard = () => {
             )}
 
             {/* Other sections can be added here */}
-          </div>
-        </div>
       </div>
 
       {/* Response Modal */}
       {responseModal.isOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto">
           <div className="flex items-center justify-center min-h-screen px-4">
-            <div className="fixed inset-0 bg-gray-500 bg-opacity-75" onClick={() => setResponseModal({ isOpen: false, requestId: null, status: '', responseMessage: '' })}></div>
+            <div className="fixed inset-0 bg-ink/30 bg-opacity-75" onClick={() => setResponseModal({ isOpen: false, requestId: null, status: '', responseMessage: '' })}></div>
 
-            <div className="relative bg-white rounded-lg max-w-md w-full p-6 shadow-xl">
+            <div className="relative bg-white rounded-2xl border border-ink/10 max-w-md w-full p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-gray-900">
+                <h3 className="text-lg font-semibold text-ink">
                   {responseModal.status === 'accepted' ? 'Accept Request' : 'Reject Request'}
                 </h3>
                 <button
                   onClick={() => setResponseModal({ isOpen: false, requestId: null, status: '', responseMessage: '' })}
-                  className="text-gray-400 hover:text-gray-600"
+                  className="text-ink-soft hover:text-ink-soft"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-ink mb-2">
                   Response Message
                 </label>
                 <textarea
                   value={responseModal.responseMessage}
                   onChange={(e) => setResponseModal({ ...responseModal, responseMessage: e.target.value })}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="w-full px-3 py-2 border border-ink/15 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
                   rows="4"
                   placeholder="Enter your response message..."
                 />
@@ -819,14 +812,14 @@ const SellerDashboard = () => {
               <div className="flex gap-3">
                 <button
                   onClick={() => setResponseModal({ isOpen: false, requestId: null, status: '', responseMessage: '' })}
-                  className="flex-1 px-4 py-2 text-gray-700 bg-gray-100 border border-gray-300 rounded-md hover:bg-gray-200"
+                  className="flex-1 px-4 py-2 text-ink bg-green-20-soft border border-ink/15 rounded-md hover:bg-green-20-soft"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleResponseSubmit}
                   className={`flex-1 px-4 py-2 text-white rounded-md hover:opacity-90 ${responseModal.status === 'accepted'
-                      ? 'bg-green-600 hover:bg-green-700'
+                      ? 'bg-primary-600 hover:bg-primary-700'
                       : 'bg-red-600 hover:bg-red-700'
                     }`}
                 >
